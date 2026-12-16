@@ -13,7 +13,8 @@ Uso: LOJA=<id da loja | PENDENTES | TODAS> SIMULAR=true|false python montar.py
   PENDENTES (padrão) = lojas conectadas que ainda não foram montadas.
   TODAS = todas as lojas ativas (cria só os produtos novos; usado na rotina diária).
 """
-import json, os, sys, csv, copy
+import json, os, re, sys, csv, copy, threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import sincronizar as S
 import lojas as L
 import registro as RG
@@ -89,8 +90,52 @@ def copiar_categorias(api, cats_o, cats_d, simular):
     return mapa, criadas
 
 
+PARALELO = int(os.environ.get("PARALELO", "6"))
+
+# ---------------------------------------------------------------- sem marca Santo Axé na loja do revendedor
+_MARCA = r"santo\s*ax[ée](?:\s+(?:oficial|distribuidora))?"
+_RE_SEP = re.compile(r"\s*[|\-–—:]\s*" + _MARCA + r"\s*$", re.I)
+_RE_PREP = re.compile(r"\b(n[ao]|d[ao]|pel[ao]|com a|com o|à|a)\s+" + _MARCA + r"\b", re.I)
+_RE_URL = re.compile(r"(https?://)?(www\.)?santoaxeoficial\.com\.br[^\s\"'<]*", re.I)
+_RE_MARCA = re.compile(_MARCA, re.I)
+_PREP = {"na": "na", "no": "na", "da": "da", "do": "da", "pela": "pela", "pelo": "pela", "com a": "com a", "com o": "com a", "à": "à", "a": "a"}
+
+
+def limpar_texto(t):
+    """Tira o nome/site Santo Axé de um texto (título, descrição, SEO, tags)."""
+    if not isinstance(t, str) or not t:
+        return t
+    s = _RE_URL.sub("", t)
+    s = _RE_SEP.sub("", s)
+    s = _RE_PREP.sub(lambda m: _PREP.get(m.group(1).lower(), m.group(1)) + " nossa loja", s)
+    s = _RE_MARCA.sub("nossa loja", s)
+    return re.sub(r"[ \t]{2,}", " ", s).strip()
+
+
+def limpar_tags(t):
+    if not isinstance(t, str):
+        return t
+    return ",".join(x.strip() for x in t.split(",") if x.strip() and not _RE_MARCA.search(x) and not _RE_URL.search(x))
+
+
+def limpar_campo(v, campo=None):
+    if campo == "tags":
+        return limpar_tags(v)
+    if isinstance(v, dict):
+        return {k: limpar_texto(x) for k, x in v.items()}
+    return limpar_texto(v)
+
+
+CAMPOS_TEXTO = ["name", "description", "seo_title", "seo_description", "tags"]
+
+
 def corpo_produto(p, mapa_cat, fotos_gh):
     b = {k: copy.deepcopy(p[k]) for k in CAMPOS_PRODUTO if p.get(k) not in (None, "", [], {})}
+    for k in CAMPOS_TEXTO:
+        if k in b:
+            b[k] = limpar_campo(b[k], k)
+    if b.get("brand") and _RE_MARCA.search(str(b["brand"])):
+        b.pop("brand")
     b["categories"] = [mapa_cat[c["id"]] for c in p.get("categories") or [] if mapa_cat.get(c["id"], -1) > 0]
     vs = []
     for v in p.get("variants") or []:
@@ -135,6 +180,16 @@ def montar_loja(loja, prods_o, cats_o, fotos_gh, simular, segredos, reg):
     tem = {S.norm_sku(v.get("sku")) for p in prods_d for v in p.get("variants", []) if v.get("sku")}
     # proteção contra duplicação: o que o robô já criou nesta loja nunca é criado de novo
     tem |= RG.skus_criados(reg, sid)
+    # adota na memória os produtos da Santo Axé que já estão na loja (ex.: criados antes, importados por planilha)
+    hist = set(reg["skus_santo_axe"])
+    mem = RG.loja(reg, sid)["variantes"]
+    for p in prods_d:
+        for v in p.get("variants", []):
+            s_ = S.norm_sku(v.get("sku"))
+            if s_ in hist and str(v.get("id")) not in mem:
+                mem[str(v["id"])] = s_
+    if not simular:
+        corrigir_textos(api, sid, reg)
     faltam = [p for p in prods_o
               if not any(S.norm_sku(v.get("sku")) in tem for v in p.get("variants") or [])
               and any(v.get("sku") for v in p.get("variants") or [])]
@@ -145,31 +200,81 @@ def montar_loja(loja, prods_o, cats_o, fotos_gh, simular, segredos, reg):
         L.avisar(segredos, loja, status=f"Montando: {len(faltam)} produtos…")
     mapa, n_cat = copiar_categorias(api, cats_o, listar(api, "categories"), simular)
     criados, falhas, linhas = 0, [], []
-    for k, p in enumerate(faltam, 1):
+    trava = threading.Lock()
+    if simular:
+        for p in faltam:
+            corpo, fonte = corpo_produto(p, mapa, fotos_gh)
+            sku = next((v.get("sku") for v in p.get("variants") or [] if v.get("sku")), "")
+            linhas.append([loja["titulo"], sku, len(corpo.get("images", [])), fonte or "sem foto", "simulado"])
+        return {"criados": 0, "falhas": [], "cats": n_cat, "linhas": linhas, "faltavam": len(faltam)}
+
+    def um(p):
         corpo, fonte = corpo_produto(p, mapa, fotos_gh)
-        sku = next((v.get("sku") for v in p.get("variants") or [] if v.get("sku")), "")
-        if simular:
-            linhas.append([loja["titulo"], sku, len(corpo.get("images", [])), fonte or "sem foto", "simulado"]); continue
-        ok, j, erro = criar(api, corpo)
-        if ok:
-            criados += 1
-            vs_ids = [v.get("id") for v in (j or {}).get("variants") or []]
-            mem = RG.loja(reg, sid)["variantes"]
-            for vo, vid in zip(corpo["variants"], vs_ids):
-                if vid and vo.get("sku"):
-                    mem[str(vid)] = S.norm_sku(vo["sku"])
-            if not vs_ids:  # resposta sem variantes: guarda ao menos o SKU para não duplicar
-                for vo in corpo["variants"]:
-                    if vo.get("sku"): mem["p%s-%s" % ((j or {}).get("id"), S.norm_sku(vo["sku"]))] = S.norm_sku(vo["sku"])
-            if criados % 50 == 0:
-                RG.salvar(reg)
-            linhas.append([loja["titulo"], sku, len(corpo.get("images", [])), fonte or "sem foto", "criado"])
-        else:
-            falhas.append((sku, erro)); linhas.append([loja["titulo"], sku, 0, "", "FALHA " + erro])
-        if k % 200 == 0:
-            print(f"  … {k}/{len(faltam)}", flush=True)
-            L.avisar(segredos, loja, status=f"Montando: {k}/{len(faltam)} produtos…")
+        try:
+            ok, j, erro = criar(api, corpo)
+        except Exception as e:  # um produto com problema não derruba os outros
+            ok, j, erro = False, None, str(e)[:200]
+        return p, corpo, fonte, ok, j, erro
+
+    feitos = 0
+    with ThreadPoolExecutor(max_workers=PARALELO) as ex:
+        futs = [ex.submit(um, p) for p in faltam]
+        for fut in as_completed(futs):
+            p, corpo, fonte, ok, j, erro = fut.result()
+            feitos += 1
+            sku = next((v.get("sku") for v in p.get("variants") or [] if v.get("sku")), "")
+            with trava:
+                _registrar(reg, sid, loja, corpo, fonte, ok, j, erro, sku, linhas, falhas)
+                if ok:
+                    criados += 1
+                    if criados % 50 == 0:
+                        RG.salvar(reg)
+            if feitos % 200 == 0:
+                print(f"  … {feitos}/{len(faltam)}", flush=True)
+                L.avisar(segredos, loja, status=f"Montando: {feitos}/{len(faltam)} produtos…")
     return {"criados": criados, "falhas": falhas, "cats": n_cat, "linhas": linhas, "faltavam": len(faltam)}
+
+
+def _registrar(reg, sid, loja, corpo, fonte, ok, j, erro, sku, linhas, falhas):
+    if ok:
+        vs_ids = [v.get("id") for v in (j or {}).get("variants") or []]
+        mem = RG.loja(reg, sid)["variantes"]
+        for vo, vid in zip(corpo["variants"], vs_ids):
+            if vid and vo.get("sku"):
+                mem[str(vid)] = S.norm_sku(vo["sku"])
+        if not vs_ids:  # resposta sem variantes: guarda ao menos o SKU para não duplicar
+            for vo in corpo["variants"]:
+                if vo.get("sku"):
+                    mem["p%s-%s" % ((j or {}).get("id"), S.norm_sku(vo["sku"]))] = S.norm_sku(vo["sku"])
+        linhas.append([loja["titulo"], sku, len(corpo.get("images", [])), fonte or "sem foto", "criado"])
+    else:
+        falhas.append((sku, erro))
+        linhas.append([loja["titulo"], sku, 0, "", "FALHA " + erro])
+
+
+def corrigir_textos(api, sid, reg):
+    """Remove 'Santo Axé' de nome/descrição/SEO/tags/marca dos produtos da Santo Axé já existentes na loja."""
+    hist = set(reg["skus_santo_axe"])
+    mem = RG.loja(reg, sid)["variantes"]
+    prods = listar(api, "products", "id,variants,name,description,seo_title,seo_description,tags,brand")
+    n = 0
+    for p in prods:
+        nossos = any(str(v.get("id")) in mem or S.norm_sku(v.get("sku")) in hist for v in p.get("variants", []))
+        if not nossos:
+            continue
+        mud = {}
+        for k in CAMPOS_TEXTO:
+            if p.get(k) not in (None, "", {}, []):
+                novo = limpar_campo(p[k], k)
+                if novo != p[k]:
+                    mud[k] = novo
+        if p.get("brand") and _RE_MARCA.search(str(p["brand"])):
+            mud["brand"] = ""
+        if mud:
+            st, j = api.req("PUT", f"/products/{p['id']}", mud)
+            n += st in (200, 201)
+    if n:
+        print(f"  Textos corrigidos (sem 'Santo Axé'): {n} produtos.", flush=True)
 
 
 def main():

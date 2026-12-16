@@ -16,7 +16,7 @@ Configuração (segredos do GitHub, lidos da variável de ambiente SEGREDOS):
 
 Uso local:  SEGREDOS='{"ORIGEM":"...","LOJA_X":"..."}' python sincronizar.py [--simular]
 """
-import json, os, re, sys, time, csv, urllib.request, urllib.error
+import json, os, re, sys, time, csv, threading, urllib.request, urllib.error
 
 API = "https://api.nuvemshop.com.br/2025-03/{store}"
 UA = "Sincronizador Santo Axe (github.com/santoaxecontato-jpg)"
@@ -35,13 +35,19 @@ class Api:
     def __init__(self, store, token, nome):
         self.base, self.token, self.nome = API.format(store=store), token, nome
         self.calls = 0
+        self._lock, self._prox = threading.Lock(), 0.0   # limite de ~2 req/s, seguro entre threads
         self.auth = "Authentication"   # cabeçalho clássico; troca para Authorization se recusar
 
     def req(self, method, path, body=None, tentativas=6):
         url = self.base + path
         data = json.dumps(body).encode() if body is not None else None
         for t in range(tentativas):
-            time.sleep(PAUSA)
+            with self._lock:
+                agora = time.monotonic()
+                espera = self._prox - agora
+                self._prox = max(agora, self._prox) + PAUSA
+            if espera > 0:
+                time.sleep(espera)
             r = urllib.request.Request(url, data=data, method=method, headers={
                 self.auth: ("bearer " if self.auth == "Authentication" else "Bearer ") + self.token,
                 "User-Agent": UA, "Content-Type": "application/json"})

@@ -11,14 +11,15 @@ RG.ARQ = os.path.join(tempfile.mkdtemp(), 'dados', 'registro.json')
 CATS_O = [{"id": 1, "name": {"pt": "Imagens"}, "parent": None},
           {"id": 2, "name": {"pt": "Gesso"}, "parent": 1},
           {"id": 3, "name": {"pt": "Velas"}, "parent": None}]
-def prod(pid, sku, imgs=(), cats=(2,), **kw):
+def prod(pid, sku, imgs=(), cats=(2,), seo_title=None, **kw):
     v = {"id": pid * 10, "sku": sku, "price": "10.00", "stock": 500, "stock_management": True, "weight": "0.3",
          "width": "4", "height": "9", "depth": "1", "barcode": "", "cost": "3.00", "values": []}
     v.update(kw)
     return {"id": pid, "name": {"pt": f"Produto {sku}"}, "description": {"pt": "<p>desc</p>"}, "handle": {"pt": f"p-{pid}"},
-            "attributes": [], "published": True, "tags": "a,b", "brand": None, "categories": [{"id": c} for c in cats],
+            "attributes": [], "published": True, "tags": "a,santo axe,b", "brand": "Santo Axé",
+            "seo_title": {"pt": f"Produto {sku} | Santo Axé"}, "seo_description": {"pt": "Compre na Santo Axé com desconto no Pix."}, "categories": [{"id": c} for c in cats],
             "images": [{"src": s, "position": n} for n, s in enumerate(imgs, 1)], "variants": [v]}
-PRODS_O = [prod(1, "A-1", ["http://o/a1.jpg", "http://o/a2.jpg"]),
+PRODS_O = [prod(1, "A-1", ["http://o/a1.jpg", "http://o/a2.jpg"], seo_title=None),
            prod(2, "B-1"),                         # sem foto na loja -> GitHub
            prod(3, "C-1", cats=(3,)),              # sem foto em lugar nenhum
            prod(4, "JA-EXISTE"),                   # revendedor já tem
@@ -92,6 +93,10 @@ assert skus.count("FALHA-HANDLE") == 2 and "handle" not in prod_posts[-1]       
 a1 = next(b for b in prod_posts if b["variants"][0]["sku"] == "A-1")
 assert a1["images"] == [{"src": "http://o/a1.jpg", "position": 1}, {"src": "http://o/a2.jpg", "position": 2}]
 assert "cost" not in a1["variants"][0], "não pode copiar custo"
+txt = json.dumps(prod_posts, ensure_ascii=False).lower()
+assert "santo ax" not in txt, "nome Santo Axé vazou para a loja do revendedor"
+assert a1["seo_title"] == {"pt": "Produto A-1"} and a1["tags"] == "a,b" and "brand" not in a1
+assert a1["seo_description"] == {"pt": "Compre na nossa loja com desconto no Pix."}
 gesso_id = [c for c in STORES["999"]["categories"] if c["name"] == {"pt": "Gesso"}][0]["id"]
 assert a1["categories"] == [gesso_id]
 b1 = next(b for b in prod_posts if b["variants"][0]["sku"] == "B-1")
@@ -123,7 +128,7 @@ except SystemExit as e: assert e.code == 0
 # ---- memória: produtos criados ficam registrados
 reg = RG.carregar()
 mem = reg["lojas"]["999"]["variantes"]
-assert "A-1" in mem.values() and "JA-EXISTE" not in mem.values(), mem
+assert "A-1" in mem.values() and mem.get("7701") == "JA-EXISTE", mem   # criado + adotado
 assert "A-1" in reg["skus_santo_axe"] and "FALHA-HANDLE" in reg["skus_santo_axe"]
 
 # ---- proteção contra duplicação: revendedor muda o SKU de A-1 e apaga B-1
