@@ -255,7 +255,11 @@ def main():
     esgot = sum(1 for e in origem.values() if e == 0)
     print(f"  Origem (loja {sid}): {len(prods_o)} produtos, {len(origem)} SKUs, {esgot} esgotados.", flush=True)
 
-    for loja in lojas:
+    import registro as RG
+    reg = RG.carregar()
+
+    def sync_uma(loja):
+        linhas, erro = [], False
         nome = loja.get("titulo") or loja["nome"][5:].replace("_", " ").title()
         print(f"\n== {nome} ==", flush=True)
         try:
@@ -264,8 +268,6 @@ def main():
             lid = resolver_loja(loja["ref"])
             api = Api(lid, loja["token"], nome)
             prods = api.produtos()
-            import registro as RG
-            reg = RG.carregar()
             upd, rel = planejar(origem, prods, precos, loja["preco"], reg["skus_santo_axe"],
                                 reg["lojas"].get(str(lid), {}).get("variantes", {}))
             modo = "estoque" if loja["preco"] is None else f"estoque + preço ({loja['preco']*100:+g}%)"
@@ -278,27 +280,34 @@ def main():
             fp = lambda x: "" if x is None else f"{x:.2f}".replace(".", ",")
             for u in upd:
                 est_de = "" if u["para"] is None else (u["de"] if u["de"] is not None else "infinito")
-                linhas_csv.append([nome, u["sku"], est_de, "" if u["para"] is None else u["para"],
+                linhas.append([nome, u["sku"], est_de, "" if u["para"] is None else u["para"],
                                    fp(u["preco_de"]) if u["preco"] is not None else "", fp(u["preco"]),
                                    "simulado" if simular else "ok"])
             for sku, motivo in falhas:
-                linhas_csv.append([nome, sku, "", "", "", "", "FALHA: " + motivo])
+                linhas.append([nome, sku, "", "", "", "", "FALHA: " + motivo])
             for sku in rel["nao_achados"]:
-                linhas_csv.append([nome, sku, "", "", "", "", "SKU não existe na Santo Axé"])
+                linhas.append([nome, sku, "", "", "", "", "SKU não existe na Santo Axé"])
             zerados = sum(1 for u in upd if u["para"] == 0)
             n_preco = sum(1 for u in upd if u["preco"] is not None)
-            resumo.append([nome, lid, modo, len(prods), len(upd), zerados, n_preco, ok, len(falhas), len(rel["nao_achados"]), ""])
+            row = [nome, lid, modo, len(prods), len(upd), zerados, n_preco, ok, len(falhas), len(rel["nao_achados"]), ""]
             if falhas:
-                erro_geral = True
+                erro = True
                 print(f"  ⚠ {len(falhas)} falhas. Ex.: {falhas[:3]}", flush=True)
-            if not simular:
+            if not simular and (ok or falhas):
                 L.avisar(segredos, loja, status=f"Estoque sincronizado: {ok} alterações" + (f", {len(falhas)} falhas" if falhas else ""))
         except Exception as e:  # uma loja com problema não para as outras
-            erro_geral = True
+            erro = True
             print(f"  ✖ {e}", flush=True)
             if not simular:
                 L.avisar(segredos, loja, status="Erro na sincronização: " + str(e)[:200])
-            resumo.append([nome, loja["ref"], "", "", "", "", "", "", "", "", str(e)[:200]])
+            row = [nome, loja["ref"], "", "", "", "", "", "", "", "", str(e)[:200]]
+        return row, linhas, erro
+
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=int(os.environ.get("LOJAS_PARALELO", "4"))) as ex:
+        for row, lin, er in ex.map(sync_uma, lojas):
+            resumo.append(row); linhas_csv += lin; erro_geral |= er
 
     # relatórios
     with open("relatorio.csv", "w", newline="", encoding="utf-8-sig") as f:

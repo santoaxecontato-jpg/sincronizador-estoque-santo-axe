@@ -173,34 +173,50 @@ def criar(api, corpo):
     return True, j, ""
 
 
-def montar_loja(loja, prods_o, cats_o, fotos_gh, simular, segredos, reg):
+LOJAS_PARALELO = int(os.environ.get("LOJAS_PARALELO", "4"))
+REG_LOCK = threading.RLock()
+
+
+def preparar_loja(loja, prods_o_leve, reg, simular):
+    """Fase leve: lê a loja, adota produtos da Santo Axé já existentes, limpa textos (1x) e diz o que falta."""
     sid = S.resolver_loja(loja["ref"])
     api = S.Api(sid, loja["token"], loja["titulo"])
     prods_d = listar(api, "products", "id,variants")
     tem = {S.norm_sku(v.get("sku")) for p in prods_d for v in p.get("variants", []) if v.get("sku")}
-    # proteção contra duplicação: o que o robô já criou nesta loja nunca é criado de novo
-    tem |= RG.skus_criados(reg, sid)
-    # adota na memória os produtos da Santo Axé que já estão na loja (ex.: criados antes, importados por planilha)
-    hist = set(reg["skus_santo_axe"])
-    mem = RG.loja(reg, sid)["variantes"]
-    for p in prods_d:
-        for v in p.get("variants", []):
-            s_ = S.norm_sku(v.get("sku"))
-            if s_ in hist and str(v.get("id")) not in mem:
-                mem[str(v["id"])] = s_
-    if not simular:
+    with REG_LOCK:
+        # proteção contra duplicação: o que o robô já criou nesta loja nunca é criado de novo
+        tem |= RG.skus_criados(reg, sid)
+        # adota na memória os produtos da Santo Axé que já estão na loja (criados antes, importados por planilha…)
+        hist = set(reg["skus_santo_axe"])
+        info = RG.loja(reg, sid)
+        mem = info["variantes"]
+        for p in prods_d:
+            for v in p.get("variants", []):
+                s_ = S.norm_sku(v.get("sku"))
+                if s_ in hist and str(v.get("id")) not in mem:
+                    mem[str(v["id"])] = s_
+        textos_ok = info.get("textos_ok")
+    if not simular and not textos_ok:
         corrigir_textos(api, sid, reg)
-    faltam = [p for p in prods_o
+        with REG_LOCK:
+            RG.loja(reg, sid)["textos_ok"] = True
+    faltam = [p["id"] for p in prods_o_leve
               if not any(S.norm_sku(v.get("sku")) in tem for v in p.get("variants") or [])
               and any(v.get("sku") for v in p.get("variants") or [])]
-    print(f"  Loja tem {len(prods_d)} produtos; faltam {len(faltam)} da Santo Axé.", flush=True)
+    print(f"  [{loja['titulo']}] tem {len(prods_d)} produtos; faltam {len(faltam)} da Santo Axé.", flush=True)
+    return {"api": api, "sid": sid, "faltam": faltam}
+
+
+def montar_loja(loja, prep, prods_o, cats_o, fotos_gh, simular, segredos, reg):
+    api, sid = prep["api"], prep["sid"]
+    ids = set(prep["faltam"])
+    faltam = [p for p in prods_o if p["id"] in ids]
     if not faltam:
         return {"criados": 0, "falhas": [], "cats": 0, "linhas": [], "faltavam": 0}
     if not simular:
         L.avisar(segredos, loja, status=f"Montando: {len(faltam)} produtos…")
     mapa, n_cat = copiar_categorias(api, cats_o, listar(api, "categories"), simular)
     criados, falhas, linhas = 0, [], []
-    trava = threading.Lock()
     if simular:
         for p in faltam:
             corpo, fonte = corpo_produto(p, mapa, fotos_gh)
@@ -223,14 +239,14 @@ def montar_loja(loja, prods_o, cats_o, fotos_gh, simular, segredos, reg):
             p, corpo, fonte, ok, j, erro = fut.result()
             feitos += 1
             sku = next((v.get("sku") for v in p.get("variants") or [] if v.get("sku")), "")
-            with trava:
+            with REG_LOCK:
                 _registrar(reg, sid, loja, corpo, fonte, ok, j, erro, sku, linhas, falhas)
                 if ok:
                     criados += 1
                     if criados % 50 == 0:
                         RG.salvar(reg)
             if feitos % 200 == 0:
-                print(f"  … {feitos}/{len(faltam)}", flush=True)
+                print(f"  [{loja['titulo']}] … {feitos}/{len(faltam)}", flush=True)
                 L.avisar(segredos, loja, status=f"Montando: {feitos}/{len(faltam)} produtos…")
     return {"criados": criados, "falhas": falhas, "cats": n_cat, "linhas": linhas, "faltavam": len(faltam)}
 
@@ -254,8 +270,9 @@ def _registrar(reg, sid, loja, corpo, fonte, ok, j, erro, sku, linhas, falhas):
 
 def corrigir_textos(api, sid, reg):
     """Remove 'Santo Axé' de nome/descrição/SEO/tags/marca dos produtos da Santo Axé já existentes na loja."""
-    hist = set(reg["skus_santo_axe"])
-    mem = RG.loja(reg, sid)["variantes"]
+    with REG_LOCK:
+        hist = set(reg["skus_santo_axe"])
+        mem = dict(RG.loja(reg, sid)["variantes"])
     prods = listar(api, "products", "id,variants,name,description,seo_title,seo_description,tags,brand")
     n = 0
     for p in prods:
@@ -295,44 +312,72 @@ def main():
 
     here = os.path.dirname(os.path.abspath(__file__))
     fotos_gh = json.load(open(os.path.join(here, "fotos.json"), encoding="utf-8"))
-    print("Lendo produtos e categorias da Santo Axé…", flush=True)
+    print("Lendo SKUs da Santo Axé…", flush=True)
     api_o = S.Api(S.resolver_loja(origem["ref"]), origem["token"], "ORIGEM")
-    prods_o = listar(api_o, "products")
-    cats_o = listar(api_o, "categories")
-    print(f"  {len(prods_o)} produtos, {len(cats_o)} categorias.", flush=True)
+    prods_o_leve = listar(api_o, "products", "id,variants")
     reg = RG.carregar()
-    reg["skus_santo_axe"] += [S.norm_sku(v.get("sku")) for p in prods_o for v in p.get("variants") or [] if v.get("sku")]
+    reg["skus_santo_axe"] += [S.norm_sku(v.get("sku")) for p in prods_o_leve for v in p.get("variants") or [] if v.get("sku")]
+    print(f"  {len(prods_o_leve)} produtos na Santo Axé. Verificando {len(lojas)} loja(s)…", flush=True)
 
     resumo, linhas, erro = [], [], False
-    for loja in lojas:
-        print(f"\n== {loja['titulo']} ==", flush=True)
+    preps = {}
+    def fase_a(loja):
         try:
-            r = montar_loja(loja, prods_o, cats_o, fotos_gh, simular, segredos, reg)
-            if not simular:
-                RG.salvar(reg)
+            return loja, preparar_loja(loja, prods_o_leve, reg, simular), None
+        except Exception as e:
+            return loja, None, e
+    with ThreadPoolExecutor(max_workers=LOJAS_PARALELO) as ex:
+        for loja, prep, e in ex.map(fase_a, lojas):
+            if e:
+                erro = True
+                print(f"  ✖ [{loja['titulo']}] {e}", flush=True)
+                resumo.append([loja["titulo"], "", "", "", "", str(e)[:200]])
+                if not simular:
+                    L.avisar(segredos, loja, status="Erro: " + str(e)[:200])
+            else:
+                preps[loja["ref"]] = prep
+
+    prods_o, cats_o = [], []
+    if any(p["faltam"] for p in preps.values()):
+        print("Lendo produtos completos e categorias da Santo Axé…", flush=True)
+        prods_o = listar(api_o, "products")
+        cats_o = listar(api_o, "categories")
+        print(f"  {len(prods_o)} produtos, {len(cats_o)} categorias.", flush=True)
+
+    def fase_b(loja):
+        try:
+            return loja, montar_loja(loja, preps[loja["ref"]], prods_o, cats_o, fotos_gh, simular, segredos, reg), None
+        except Exception as e:
+            return loja, None, e
+    with ThreadPoolExecutor(max_workers=LOJAS_PARALELO) as ex:
+        for loja, r, e in ex.map(fase_b, [l for l in lojas if l["ref"] in preps]):
+            if e:
+                erro = True
+                print(f"  ✖ [{loja['titulo']}] {e}", flush=True)
+                resumo.append([loja["titulo"], "", "", "", "", str(e)[:200]])
+                if not simular:
+                    L.avisar(segredos, loja, status="Erro: " + str(e)[:200])
+                continue
             linhas += r["linhas"]
             resumo.append([loja["titulo"], r["faltavam"], r["cats"], r["criados"], len(r["falhas"]), ""])
-            if r["falhas"]:
-                erro = True
+            erro |= bool(r["falhas"])
             if not simular:
-                st = (f"Montada: {r['criados']} produtos criados" if r["faltavam"] else "Completa") + \
-                     (f", {len(r['falhas'])} falhas (ver relatório no GitHub)" if r["falhas"] else "")
-                L.avisar(segredos, loja, montada="SIM", status=st)
-        except Exception as e:
-            erro = True
-            print(f"  ✖ {e}", flush=True)
-            resumo.append([loja["titulo"], "", "", "", "", str(e)[:200]])
-            if not simular:
-                L.avisar(segredos, loja, status="Erro: " + str(e)[:200])
+                with REG_LOCK:
+                    RG.salvar(reg)
+                if r["faltavam"] or str(loja.get("montada")).upper() != "SIM":
+                    st = (f"Montada: {r['criados']} produtos criados" if r["faltavam"] else "Completa") + \
+                         (f", {len(r['falhas'])} falhas (ver relatório no GitHub)" if r["falhas"] else "")
+                    L.avisar(segredos, loja, montada="SIM", status=st)
 
     if not simular:
-        RG.salvar(reg)
+        with REG_LOCK:
+            RG.salvar(reg)
     with open("relatorio_montagem.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["Loja", "SKU", "Fotos", "Origem da foto", "Situação"])
         w.writerows(linhas)
     md = [f"## Montagem de lojas {'(SIMULAÇÃO, nada foi gravado)' if simular else ''}",
-          f"Santo Axé: {len(prods_o)} produtos, {len(cats_o)} categorias.", "",
+          f"Santo Axé: {len(prods_o_leve)} produtos.", "",
           "| Loja | Produtos que faltavam | Categorias criadas | Produtos criados | Falhas | Erro |",
           "|---|---|---|---|---|---|"]
     md += ["| " + " | ".join(str(c) for c in r) + " |" for r in resumo]
