@@ -1,0 +1,41 @@
+name: Copiar fotos para loja do revendedor
+
+on:
+  workflow_dispatch:
+    inputs:
+      loja:
+        description: "Nome do segredo da loja (ex.: LOJA_LUZ_DO_CAMINHO) ou TODAS"
+        required: true
+        default: "TODAS"
+      simular:
+        description: "Só simular (mostra quantas fotos iriam, sem enviar)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: fotos
+  cancel-in-progress: false
+
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Copiar fotos
+        env:
+          SEGREDOS: ${{ toJSON(secrets) }}
+          LOJA: ${{ inputs.loja }}
+          SIMULAR: ${{ inputs.simular }}
+        run: python fotos.py
+      - name: Guardar relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-fotos-${{ github.run_number }}
+          path: relatorio_fotos.csv
+          retention-days: 30
+          if-no-files-found: ignore

@@ -68,3 +68,20 @@ Quando a opção de preço está ligada, o robô copia o preço normal da varian
 | SKU não existe | Não altera e aparece no relatório |
 
 Limites da API Nuvemshop respeitados: até 2 requisições por segundo e até 50 variantes por gravação. Só grava os itens cujo estoque mudou.
+
+---
+
+# Montar a loja de um revendedor novo (produtos + fotos)
+
+1. **Produtos:** no painel Nuvemshop **do revendedor**, abra **Produtos › Importar e exportar** e importe a planilha
+   exportada da loja Santo Axé, com a coluna "Identificador URL" vazia. Todos os dados entram: nome, descrição, categorias,
+   preço, peso, medidas, SKU, estoque etc. **As fotos não entram por planilha.** Elas vêm no passo 3.
+2. **Token:** o revendedor cria o aplicativo sob medida (**Produtos: leitura e escrita**). Você cadastra o segredo `LOJA_NOME` aqui.
+3. **Fotos:** abra **Actions › Copiar fotos para loja do revendedor › Run workflow** e informe o nome do segredo (ex.: `LOJA_LUZ_DO_CAMINHO`).
+   - Rode primeiro com **"Só simular"** marcado para ver quantos produtos vão receber foto.
+   - Depois rode com a opção desmarcada.
+   - O robô copia **as mesmas fotos da loja Santo Axé**, todas e na mesma ordem, produto por produto, pelo SKU. Se o produto
+     não tiver foto na Santo Axé, ele usa a foto do repositório de fotos no GitHub.
+   - Produtos que já têm foto não são tocados. Se a execução parar no meio, é só rodar de novo: ela continua de onde parou.
+   - Leva cerca de 30 a 60 minutos para uma loja inteira, por causa do limite de 2 requisições por segundo da Nuvemshop.
+4. A partir daí, o **Sincronizar estoque** diário mantém o estoque igual ao da Santo Axé.
