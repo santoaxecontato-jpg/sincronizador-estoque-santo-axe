@@ -57,6 +57,8 @@ class FakeApi(S.Api):
             return 201, {"id": pid, "variants": vs}
         if method == "POST" and path.endswith("/images"):
             return 201, {"id": 1}
+        if method == "PUT" and path.startswith("/products/"):
+            return 200, {"id": int(path.rsplit("/", 1)[1])}
         raise AssertionError(path)
 S.Api = FakeApi
 S.resolver_loja = lambda r: r
@@ -109,12 +111,26 @@ assert not [c for c in calls if c[0] == "888"], "loja inativa não pode ser toca
 assert status[-1]["montada"] == "SIM" and status[-1]["id"] == "999", status[-1]
 assert all(s["chave"] == "K" for s in status)
 
+# descrição: produto vinculado antigo (JA-EXISTE, id 77) recebe a descrição da Santo Axé; criados não são reenviados
+desc_puts = [c for c in calls if c[1] == "PUT" and c[3] and set(c[3]) == {"description"}]
+assert [c[2] for c in desc_puts] == ["/products/77"], [c[2] for c in desc_puts]
+assert desc_puts[0][3] == {"description": {"pt": "<p>desc</p>"}}
+
 # 2ª execução (TODAS): nada mais a criar
 calls.clear(); os.environ["LOJA"] = "TODAS"
 with contextlib.redirect_stdout(io.StringIO()):
     try: M.main()
     except SystemExit as e: assert e.code in (0, None)
 assert not [c for c in calls if c[1] == "POST" and c[2] == "/products"], "não pode duplicar produtos"
+assert not [c for c in calls if c[1] == "PUT"], "descrição igual não deve ser reenviada"
+# Santo Axé muda a descrição de A-1 -> só A-1 é atualizado
+PRODS_O[0]["description"] = {"pt": "<p>Nova descrição. Compre na Santo Axé.</p>"}
+calls.clear()
+with contextlib.redirect_stdout(io.StringIO()):
+    try: M.main()
+    except SystemExit as e: assert e.code in (0, None)
+puts = [(c[2], c[3]) for c in calls if c[1] == "PUT"]
+assert len(puts) == 1 and puts[0][1] == {"description": {"pt": "<p>Nova descrição. Compre na nossa loja.</p>"}}, puts
 
 # sincronizar usa as lojas do conector (com preço)
 L._get_json = lambda url, data=None: [{"id": "5477821", "nome": "SA", "origem": True, "token": "T0"},

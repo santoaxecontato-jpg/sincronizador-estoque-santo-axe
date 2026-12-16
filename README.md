@@ -12,9 +12,12 @@
    - cria nas lojas os **produtos novos** da Santo Axé;
    - copia o **estoque**. Item esgotado na Santo Axé fica com estoque 0 ("Esgotado") na loja do revendedor;
    - deixa **"Esgotado"** o produto que **saiu** da loja Santo Axé.
-5. **Preço:** entra só na montagem (preço de varejo da Santo Axé). Depois disso, o revendedor fica livre para mudar o preço à mão
+5. **Descrição:** nos produtos vinculados, a descrição acompanha a da Santo Axé, sem o nome Santo Axé. O robô só envia quando
+   a descrição muda na loja Santo Axé, nas rodadas de 3 em 3 horas. Uma edição que o revendedor fizer na descrição é sobrescrita
+   apenas quando você alterar a descrição daquele produto na sua loja.
+6. **Preço:** entra só na montagem (preço de varejo da Santo Axé). Depois disso, o revendedor fica livre para mudar o preço à mão
    e o robô não mexe mais. Mantenha a coluna "Preço" da planilha vazia.
-6. **Proteção:**
+7. **Proteção:**
    - o robô guarda em `dados/registro.json` cada produto que criou em cada loja. Se o revendedor apagar o produto ou mudar
      o SKU dele, o robô **não cria de novo** e continua sincronizando o estoque pelo SKU original;
    - produtos próprios do revendedor, com SKU que nunca existiu na Santo Axé, **nunca são tocados**.
