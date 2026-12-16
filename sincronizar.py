@@ -223,7 +223,7 @@ def main():
     origem_cfg, lojas = L.carregar(segredos)
     lojas = [l for l in lojas if l.get("ativo", True)]
     if not lojas:
-        print("Nenhuma loja vinculada ainda (crie segredos LOJA_<NOME>). Nada a fazer.")
+        print("Nenhuma loja de revendedor conectada ainda. Nada a fazer.")
     resumo, linhas_csv, erro_geral = [], [], False
 
     print("Lendo estoque da loja de origem…", flush=True)
