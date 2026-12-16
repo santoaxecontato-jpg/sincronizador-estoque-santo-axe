@@ -74,12 +74,13 @@ def listar(api, campos):
 def main():
     simular = "--simular" in sys.argv or os.environ.get("SIMULAR", "").lower() in ("1", "true", "sim")
     segredos = json.loads(os.environ.get("SEGREDOS") or "{}")
-    origem_cfg, lojas = S.ler_config(segredos)
+    import lojas as L
+    origem_cfg, lojas = L.carregar(segredos)
     alvo = (os.environ.get("LOJA") or "").strip().upper()
     if alvo and alvo != "TODAS":
         if not alvo.startswith("LOJA_"):
             alvo = "LOJA_" + alvo
-        lojas = [l for l in lojas if l["nome"] == alvo]
+        lojas = [l for l in lojas if l["nome"] == alvo or l["ref"] == alvo.replace("LOJA_", "")]
         if not lojas:
             sys.exit(f"Não existe o segredo {alvo}. Confira o nome em Settings > Secrets.")
     here = os.path.dirname(os.path.abspath(__file__))
@@ -93,7 +94,7 @@ def main():
 
     resumo, linhas, erro = [], [], False
     for loja in lojas:
-        nome = loja["nome"][5:].replace("_", " ").title()
+        nome = loja.get("titulo") or loja["nome"][5:].replace("_", " ").title()
         print(f"\n== {nome} ==", flush=True)
         try:
             api = S.Api(S.resolver_loja(loja["ref"]), loja["token"], nome)

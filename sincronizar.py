@@ -219,7 +219,9 @@ def aplicar(api, upd):
 def main():
     simular = "--simular" in sys.argv or os.environ.get("SIMULAR", "").lower() in ("1", "true", "sim")
     segredos = json.loads(os.environ.get("SEGREDOS") or "{}")
-    origem_cfg, lojas = ler_config(segredos)
+    import lojas as L
+    origem_cfg, lojas = L.carregar(segredos)
+    lojas = [l for l in lojas if l.get("ativo", True)]
     if not lojas:
         print("Nenhuma loja vinculada ainda (crie segredos LOJA_<NOME>). Nada a fazer.")
     resumo, linhas_csv, erro_geral = [], [], False
@@ -233,9 +235,11 @@ def main():
     print(f"  Origem (loja {sid}): {len(prods_o)} produtos, {len(origem)} SKUs, {esgot} esgotados.", flush=True)
 
     for loja in lojas:
-        nome = loja["nome"][5:].replace("_", " ").title()
+        nome = loja.get("titulo") or loja["nome"][5:].replace("_", " ").title()
         print(f"\n== {nome} ==", flush=True)
         try:
+            if loja.get("erro_cfg"):
+                raise ValueError(loja["erro_cfg"])
             lid = resolver_loja(loja["ref"])
             api = Api(lid, loja["token"], nome)
             prods = api.produtos()
@@ -262,9 +266,13 @@ def main():
             if falhas:
                 erro_geral = True
                 print(f"  ⚠ {len(falhas)} falhas. Ex.: {falhas[:3]}", flush=True)
+            if not simular:
+                L.avisar(segredos, loja, status=f"Estoque sincronizado: {ok} alterações" + (f", {len(falhas)} falhas" if falhas else ""))
         except Exception as e:  # uma loja com problema não para as outras
             erro_geral = True
             print(f"  ✖ {e}", flush=True)
+            if not simular:
+                L.avisar(segredos, loja, status="Erro na sincronização: " + str(e)[:200])
             resumo.append([nome, loja["ref"], "", "", "", "", "", "", "", "", str(e)[:200]])
 
     # relatórios

@@ -1,0 +1,43 @@
+name: Montar loja de revendedor
+
+on:
+  schedule:
+    - cron: "41 * * * *"   # de hora em hora: monta lojas recém-conectadas
+  workflow_dispatch:
+    inputs:
+      loja:
+        description: "ID da loja, PENDENTES (recém-conectadas) ou TODAS (só produtos novos)"
+        required: true
+        default: "PENDENTES"
+      simular:
+        description: "Só simular (mostra o que seria criado, sem gravar)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: montar
+  cancel-in-progress: false
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Montar
+        env:
+          SEGREDOS: ${{ toJSON(secrets) }}
+          LOJA: ${{ inputs.loja || 'PENDENTES' }}
+          SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular || 'false' }}
+        run: python montar.py
+      - name: Guardar relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-montagem-${{ github.run_number }}
+          path: relatorio_montagem.csv
+          retention-days: 30
+          if-no-files-found: ignore

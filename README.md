@@ -1,4 +1,35 @@
-# Sincronizador de estoque Santo Axé → lojas dos revendedores
+# Santo Axé Revenda: lojas Nuvemshop dos revendedores montadas e sincronizadas
+
+## Como funciona (app de parceiro, vale inclusive para o plano gratuito)
+
+1. O revendedor abre o **link de instalação** do app "Santo Axé Revenda" e clica em **Aceitar**.
+2. O **Conector** (Google Apps Script, pasta `conector/`) recebe a autorização. Ele guarda a chave da loja e coloca o revendedor
+   na planilha **Revendedores Santo Axé**, no seu Google Drive.
+3. Em até 1 hora, o robô **Montar loja de revendedor** cria na loja dele todas as categorias e todos os produtos da Santo Axé.
+   Os produtos levam nome, descrição, variações, preço, peso, medidas, SKU, código de barras, tags, SEO, estoque e **as mesmas fotos**.
+   Quando o produto não tem foto na Santo Axé, o robô usa a do GitHub.
+4. Todo dia às 03:17, o robô **Sincronizar estoque** faz duas coisas:
+   - cria nas lojas os **produtos novos** da Santo Axé;
+   - copia o **estoque**. Item esgotado na Santo Axé fica com estoque 0 (Esgotado) na loja do revendedor.
+   - Se a coluna **Preço** da planilha estiver preenchida para aquele revendedor, o robô copia também o preço.
+
+### Planilha "Revendedores" (controle)
+| Coluna | Para que serve |
+|---|---|
+| Ativo | `NÃO` pausa o robô para essa loja |
+| Preço | vazio = só estoque · `preco` = preço igual ao da Santo Axé · `preco+30%` = com margem |
+| Montada / Último status | preenchidas pelo robô a cada execução |
+
+### Segredos do GitHub (Settings › Secrets and variables › Actions)
+| Nome | Valor |
+|---|---|
+| `CONECTOR_URL` | endereço do Conector publicado (termina em `/exec`) |
+| `CONECTOR_CHAVE` | a mesma senha longa da propriedade `CHAVE_ROBO` do Conector |
+
+Lojas antigas, conectadas por **aplicativo sob medida**, continuam funcionando pelos segredos `ORIGEM` e `LOJA_*` (ver abaixo).
+
+---
+## Detalhes do sincronizador de estoque
 
 Todo dia às **03:17** (horário de Brasília), o robô faz o seguinte:
 
@@ -68,20 +99,3 @@ Quando a opção de preço está ligada, o robô copia o preço normal da varian
 | SKU não existe | Não altera e aparece no relatório |
 
 Limites da API Nuvemshop respeitados: até 2 requisições por segundo e até 50 variantes por gravação. Só grava os itens cujo estoque mudou.
-
----
-
-# Montar a loja de um revendedor novo (produtos + fotos)
-
-1. **Produtos:** no painel Nuvemshop **do revendedor**, abra **Produtos › Importar e exportar** e importe a planilha
-   exportada da loja Santo Axé, com a coluna "Identificador URL" vazia. Todos os dados entram: nome, descrição, categorias,
-   preço, peso, medidas, SKU, estoque etc. **As fotos não entram por planilha.** Elas vêm no passo 3.
-2. **Token:** o revendedor cria o aplicativo sob medida (**Produtos: leitura e escrita**). Você cadastra o segredo `LOJA_NOME` aqui.
-3. **Fotos:** abra **Actions › Copiar fotos para loja do revendedor › Run workflow** e informe o nome do segredo (ex.: `LOJA_LUZ_DO_CAMINHO`).
-   - Rode primeiro com **"Só simular"** marcado para ver quantos produtos vão receber foto.
-   - Depois rode com a opção desmarcada.
-   - O robô copia **as mesmas fotos da loja Santo Axé**, todas e na mesma ordem, produto por produto, pelo SKU. Se o produto
-     não tiver foto na Santo Axé, ele usa a foto do repositório de fotos no GitHub.
-   - Produtos que já têm foto não são tocados. Se a execução parar no meio, é só rodar de novo: ela continua de onde parou.
-   - Leva cerca de 30 a 60 minutos para uma loja inteira, por causa do limite de 2 requisições por segundo da Nuvemshop.
-4. A partir daí, o **Sincronizar estoque** diário mantém o estoque igual ao da Santo Axé.

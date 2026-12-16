@@ -11,7 +11,7 @@ on:
         default: true
 
 concurrency:
-  group: sincronizar
+  group: montar
   cancel-in-progress: false
 
 jobs:
@@ -23,6 +23,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Criar produtos novos da Santo Axé nas lojas
+        continue-on-error: true
+        env:
+          SEGREDOS: ${{ toJSON(secrets) }}
+          LOJA: TODAS
+          SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular || 'false' }}
+        run: python montar.py
       - name: Sincronizar
         env:
           SEGREDOS: ${{ toJSON(secrets) }}
@@ -33,6 +40,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: relatorio-${{ github.run_number }}
-          path: relatorio.csv
+          path: |
+            relatorio.csv
+            relatorio_montagem.csv
           retention-days: 30
           if-no-files-found: ignore
