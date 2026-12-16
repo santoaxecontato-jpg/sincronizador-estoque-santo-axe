@@ -7,7 +7,7 @@
  *    Propriedades do script (ocultas).
  * 3) Entrega a lista de lojas ao robô do GitHub (protegida pela CHAVE_ROBO) e recebe
  *    dele o status de cada loja.
- * 4) Opcional: avisa o GitHub para montar a loja na hora (GITHUB_TOKEN).
+ * 4) Relógio: aciona o robô do GitHub (montagem de hora em hora, se houver loja nova; sincronização a cada 3 h).
  *
  * Propriedades do script (Configurações do projeto › Propriedades do script):
  *   CLIENT_ID      ID do app no portal de parceiros Nuvemshop
@@ -112,7 +112,7 @@ function instalar(code) {
     if (origem) return pagina('Loja Santo Axé conectada ✔', 'A loja de origem está conectada. Os revendedores já podem instalar o app.', true);
     return pagina('Loja conectada ✔', 'Pronto, <b>' + (nome || 'sua loja') + '</b> está conectada à Santo Axé.<br><br>' +
       'Os produtos, com fotos, descrições e estoque, vão aparecer na sua loja automaticamente, em geral em menos de 1 hora. ' +
-      'Depois disso, o estoque é atualizado todos os dias.<br><br>Você já pode fechar esta página.', true);
+      'Depois disso, o estoque é atualizado a cada 3 horas.<br><br>Você já pode fechar esta página.', true);
   } catch (err) {
     return pagina('Não foi possível conectar', 'Erro: ' + err + '. Tente de novo pelo link de instalação.', false);
   }
