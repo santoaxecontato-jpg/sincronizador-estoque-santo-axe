@@ -1,8 +1,6 @@
 name: Montar loja de revendedor
 
 on:
-  schedule:
-    - cron: "41 * * * *"   # de hora em hora: monta lojas recém-conectadas
   workflow_dispatch:
     inputs:
       loja:

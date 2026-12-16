@@ -2,7 +2,7 @@ name: Sincronizar estoque
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # a cada 3 horas
+    - cron: "17 6 * * *"   # reserva diária; o relógio principal (a cada 3 h) é o Conector no Google
   workflow_dispatch:
     inputs:
       simular:

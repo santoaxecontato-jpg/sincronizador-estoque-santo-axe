@@ -14,7 +14,7 @@
  *   CLIENT_SECRET  Client secret do app
  *   CHAVE_ROBO     senha longa combinada com o segredo CONECTOR_CHAVE do GitHub
  *   ORIGEM_ID      5477821 (loja Santo Axé)
- *   GITHUB_TOKEN   (opcional) token do GitHub com permissão Actions: write no repositório
+ *   GITHUB_TOKEN   token do GitHub (fine-grained) com permissão "Actions: Read and write" só neste repositório
  *   GITHUB_REPO    (opcional) santoaxecontato-jpg/sincronizador-estoque-santo-axe
  */
 
@@ -107,7 +107,7 @@ function instalar(code) {
       sh.getRange(row, 6).setValue('SIM');
       sh.getRange(row, 9, 1, 2).setValues([[origem ? 'Loja de origem (Santo Axé)' : 'Reconectada', agora()]]);
     }
-    if (!origem) acionarGithub('montar.yml', id);
+    if (!origem) acionarGithub('montar.yml', { loja: id, simular: 'false' });
 
     if (origem) return pagina('Loja Santo Axé conectada ✔', 'A loja de origem está conectada. Os revendedores já podem instalar o app.', true);
     return pagina('Loja conectada ✔', 'Pronto, <b>' + (nome || 'sua loja') + '</b> está conectada à Santo Axé.<br><br>' +
@@ -156,16 +156,45 @@ function doPost(e) {
 }
 
 /* ------------------------------------------------------------------ GitHub */
-function acionarGithub(arquivo, storeId) {
+function acionarGithub(arquivo, entradas) {
   var p = props(), tok = p.getProperty('GITHUB_TOKEN'), repo = p.getProperty('GITHUB_REPO');
-  if (!tok || !repo) return;
+  if (!tok || !repo) return 'sem GITHUB_TOKEN/GITHUB_REPO';
+  if (typeof entradas !== 'object') entradas = { loja: String(entradas) };
   try {
-    UrlFetchApp.fetch('https://api.github.com/repos/' + repo + '/actions/workflows/' + arquivo + '/dispatches', {
+    var r = UrlFetchApp.fetch('https://api.github.com/repos/' + repo + '/actions/workflows/' + arquivo + '/dispatches', {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
       headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'User-Agent': UA },
-      payload: JSON.stringify({ ref: 'main', inputs: { loja: String(storeId) } })
+      payload: JSON.stringify({ ref: 'main', inputs: entradas })
     });
-  } catch (err) {}
+    return r.getResponseCode() === 204 ? 'ok' : ('HTTP ' + r.getResponseCode() + ' ' + r.getContentText().slice(0, 200));
+  } catch (err) { return String(err); }
+}
+
+/* ------------------------------------------------------------------ Relógio (substitui o agendamento do GitHub) */
+/** De hora em hora: se houver loja conectada e ainda não montada, manda o robô montar. */
+function tarefaHoraria() {
+  var sh = planilha(), n = sh.getLastRow() - 1;
+  if (n < 1) return;
+  var vals = sh.getRange(2, 1, n, COLS.length).getValues();
+  var pendente = vals.some(function (v) {
+    return v[0] && String(v[5]).toUpperCase() !== 'NÃO' && String(v[7]).toUpperCase() === 'NÃO';
+  });
+  if (pendente) Logger.log('montar: ' + acionarGithub('montar.yml', { loja: 'PENDENTES', simular: 'false' }));
+}
+
+/** A cada 3 horas: produtos novos, estoque, esgotados e descrições. */
+function tarefa3Horas() {
+  Logger.log('sincronizar: ' + acionarGithub('sincronizar.yml', { simular: 'false' }));
+}
+
+/** Rode uma vez pelo editor para ligar o relógio (e de novo se quiser recriar). */
+function instalarAgendamentos() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (['tarefaHoraria', 'tarefa3Horas'].indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('tarefaHoraria').timeBased().everyHours(1).create();
+  ScriptApp.newTrigger('tarefa3Horas').timeBased().everyHours(3).create();
+  Logger.log('Agendamentos ligados. Teste do token GitHub: ' + acionarGithub('montar.yml', { loja: 'PENDENTES', simular: 'true' }));
 }
 
 /** Rode uma vez pelo editor para criar a planilha e autorizar o script. */
