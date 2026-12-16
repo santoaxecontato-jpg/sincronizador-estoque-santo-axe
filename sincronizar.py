@@ -149,15 +149,30 @@ def estoque_origem(produtos):
     return m, dup, precos
 
 
-def planejar(origem, produtos_destino, precos=None, margem=None):
-    """Retorna (atualizacoes, relatorio). Atualizações: lista de dicts por variante."""
-    upd, nao_achados, iguais = [], [], 0
+def planejar(origem, produtos_destino, precos=None, margem=None, historico=(), originais=None):
+    """Retorna (atualizacoes, relatorio). Atualizações: lista de dicts por variante.
+    historico: SKUs que já existiram na Santo Axé (se sumiram, o estoque vai a 0).
+    originais: variant_id -> SKU original (produtos criados pelo robô; vale mesmo se o revendedor mudou o SKU)."""
+    upd, nao_achados, iguais, removidos = [], [], 0, 0
+    historico, originais = set(historico), (originais or {})
     for p in produtos_destino:
         for v in p.get("variants", []):
-            sku = norm_sku(v.get("sku"))
+            sku = originais.get(str(v.get("id"))) or norm_sku(v.get("sku"))
             if not sku:
                 continue
             if sku not in origem:
+                if sku in historico or str(v.get("id")) in originais:
+                    # produto saiu da Santo Axé: fica Esgotado na loja do revendedor
+                    atual = None if v.get("stock_management") is False else v.get("stock")
+                    if atual != 0:
+                        lv = v.get("inventory_levels") or []
+                        upd.append({"produto": p["id"], "variante": v["id"], "sku": sku, "de": atual, "para": 0,
+                                    "preco_de": None, "preco": None, "removido": True,
+                                    "location_id": (lv[0].get("location_id") if lv else None)})
+                        removidos += 1
+                    else:
+                        iguais += 1
+                    continue
                 nao_achados.append(sku); continue
             alvo = origem[sku]
             atual = None if v.get("stock_management") is False else v.get("stock")
@@ -180,7 +195,7 @@ def planejar(origem, produtos_destino, precos=None, margem=None):
                         "para": (int(alvo) if alvo is not None else None),
                         "preco_de": preco_ant, "preco": novo_preco,
                         "location_id": (lv[0].get("location_id") if lv else None)})
-    return upd, {"nao_achados": nao_achados, "iguais": iguais}
+    return upd, {"nao_achados": nao_achados, "iguais": iguais, "removidos": removidos}
 
 
 def lotes_payload(upd):
@@ -243,12 +258,16 @@ def main():
             lid = resolver_loja(loja["ref"])
             api = Api(lid, loja["token"], nome)
             prods = api.produtos()
-            upd, rel = planejar(origem, prods, precos, loja["preco"])
+            import registro as RG
+            reg = RG.carregar()
+            upd, rel = planejar(origem, prods, precos, loja["preco"], reg["skus_santo_axe"],
+                                reg["lojas"].get(str(lid), {}).get("variantes", {}))
             modo = "estoque" if loja["preco"] is None else f"estoque + preço ({loja['preco']*100:+g}%)"
             print(f"  Modo: {modo}", flush=True)
             n_var = sum(len(p.get("variants", [])) for p in prods)
             print(f"  {len(prods)} produtos / {n_var} variantes; {len(upd)} para atualizar; "
-                  f"{rel['iguais']} já iguais; {len(rel['nao_achados'])} SKUs não existem na Santo Axé.", flush=True)
+                  f"{rel['iguais']} já iguais; {rel['removidos']} saíram da Santo Axé (vão a Esgotado); "
+                  f"{len(rel['nao_achados'])} SKUs não existem na Santo Axé (não mexo).", flush=True)
             ok, falhas = (0, []) if simular else aplicar(api, upd)
             fp = lambda x: "" if x is None else f"{x:.2f}".replace(".", ",")
             for u in upd:

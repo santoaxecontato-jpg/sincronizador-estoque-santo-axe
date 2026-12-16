@@ -4,6 +4,8 @@ import sincronizar as S
 S.PAUSA = 0
 import lojas as L
 import montar as M
+import registro as RG, tempfile
+RG.ARQ = os.path.join(tempfile.mkdtemp(), 'dados', 'registro.json')
 
 # ---------- dados da origem
 CATS_O = [{"id": 1, "name": {"pt": "Imagens"}, "parent": None},
@@ -24,7 +26,7 @@ PRODS_O = [prod(1, "A-1", ["http://o/a1.jpg", "http://o/a2.jpg"]),
            prod(6, "FALHA-HANDLE")]
 
 STORES = {"5477821": {"products": PRODS_O, "categories": CATS_O},
-          "999": {"products": [{"id": 77, "variants": [{"sku": "ja-existe"}]}],
+          "999": {"products": [{"id": 77, "variants": [{"id": 7701, "sku": "ja-existe", "stock": 500}]}],
                   "categories": [{"id": 500, "name": {"pt": "Imagens"}, "parent": None}]}}
 calls, next_id = [], [1000]
 
@@ -48,8 +50,10 @@ class FakeApi(S.Api):
             if sku == "FALHA-HANDLE" and "handle" in body:
                 return 422, {"handle": ["already taken"]}
             next_id[0] += 1
-            db["products"].append({"id": next_id[0], "variants": body["variants"]})
-            return 201, {"id": next_id[0]}
+            pid = next_id[0]
+            vs = [dict(v, id=pid * 100 + i) for i, v in enumerate(body["variants"])]
+            db["products"].append({"id": pid, "variants": vs})
+            return 201, {"id": pid, "variants": vs}
         if method == "POST" and path.endswith("/images"):
             return 201, {"id": 1}
         raise AssertionError(path)
@@ -115,4 +119,35 @@ assert o["ref"] == "5477821" and [l["ref"] for l in ls] == ["999", "123"] and ab
 # não configurado -> sai sem erro
 try: L.carregar({}); raise AssertionError
 except SystemExit as e: assert e.code == 0
+
+# ---- memória: produtos criados ficam registrados
+reg = RG.carregar()
+mem = reg["lojas"]["999"]["variantes"]
+assert "A-1" in mem.values() and "JA-EXISTE" not in mem.values(), mem
+assert "A-1" in reg["skus_santo_axe"] and "FALHA-HANDLE" in reg["skus_santo_axe"]
+
+# ---- proteção contra duplicação: revendedor muda o SKU de A-1 e apaga B-1
+L._get_json = fake_get_json
+dest = STORES["999"]["products"]
+for p in dest:
+    for v in p["variants"]:
+        if v.get("sku") == "A-1": v["sku"] = "MEU-SKU-NOVO"
+STORES["999"]["products"] = [p for p in dest if p["variants"][0].get("sku") != "B-1"]
+calls.clear(); os.environ["LOJA"] = "TODAS"
+with contextlib.redirect_stdout(io.StringIO()):
+    try: M.main()
+    except SystemExit as e: assert e.code in (0, None)
+assert not [c for c in calls if c[1] == "POST" and c[2] == "/products"], "duplicou produto após mudança de SKU/exclusão"
+
+# ---- sincronizar: SKU original vale; produto que saiu da Santo Axé vai a 0; SKU do revendedor intocado
+hist = reg["skus_santo_axe"]
+originais = reg["lojas"]["999"]["variantes"]
+origem = {"A-1": 7, "C-1": 500, "INF": None}          # B-1, FALHA-HANDLE etc. saíram da Santo Axé
+dest = STORES["999"]["products"] + [{"id": 1, "variants": [{"id": 1, "sku": "PROPRIO-DO-REVENDEDOR", "stock": 3}]}]
+upd, rel = S.planejar(origem, dest, historico=hist, originais=originais)
+by = {u["sku"]: u for u in upd}
+assert by["A-1"]["para"] == 7, "SKU alterado pelo revendedor deve seguir o original"
+assert by["FALHA-HANDLE"]["para"] == 0 and by["FALHA-HANDLE"].get("removido")
+assert "PROPRIO-DO-REVENDEDOR" not in by and "PROPRIO-DO-REVENDEDOR" in rel["nao_achados"]
+assert "JA-EXISTE" in by and by["JA-EXISTE"]["para"] == 0     # existia na Santo Axé e saiu
 print("TESTES DE MONTAGEM PASSARAM")

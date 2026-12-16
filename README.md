@@ -8,10 +8,16 @@
 3. Em até 1 hora, o robô **Montar loja de revendedor** cria na loja dele todas as categorias e todos os produtos da Santo Axé.
    Os produtos levam nome, descrição, variações, preço, peso, medidas, SKU, código de barras, tags, SEO, estoque e **as mesmas fotos**.
    Quando o produto não tem foto na Santo Axé, o robô usa a do GitHub.
-4. Todo dia às 03:17, o robô **Sincronizar estoque** faz duas coisas:
+4. **A cada 3 horas**, o robô **Sincronizar estoque**:
    - cria nas lojas os **produtos novos** da Santo Axé;
-   - copia o **estoque**. Item esgotado na Santo Axé fica com estoque 0 (Esgotado) na loja do revendedor.
-   - Se a coluna **Preço** da planilha estiver preenchida para aquele revendedor, o robô copia também o preço.
+   - copia o **estoque**. Item esgotado na Santo Axé fica com estoque 0 ("Esgotado") na loja do revendedor;
+   - deixa **"Esgotado"** o produto que **saiu** da loja Santo Axé.
+5. **Preço:** entra só na montagem (preço de varejo da Santo Axé). Depois disso, o revendedor fica livre para mudar o preço à mão
+   e o robô não mexe mais. Mantenha a coluna "Preço" da planilha vazia.
+6. **Proteção:**
+   - o robô guarda em `dados/registro.json` cada produto que criou em cada loja. Se o revendedor apagar o produto ou mudar
+     o SKU dele, o robô **não cria de novo** e continua sincronizando o estoque pelo SKU original;
+   - produtos próprios do revendedor, com SKU que nunca existiu na Santo Axé, **nunca são tocados**.
 
 ### Planilha "Revendedores" (controle)
 | Coluna | Para que serve |

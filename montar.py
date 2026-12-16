@@ -16,6 +16,7 @@ Uso: LOJA=<id da loja | PENDENTES | TODAS> SIMULAR=true|false python montar.py
 import json, os, sys, csv, copy
 import sincronizar as S
 import lojas as L
+import registro as RG
 
 CAMPOS_PRODUTO = ["name", "description", "handle", "attributes", "published", "free_shipping", "requires_shipping",
                   "seo_title", "seo_description", "brand", "tags", "video_url"]
@@ -127,10 +128,13 @@ def criar(api, corpo):
     return True, j, ""
 
 
-def montar_loja(loja, prods_o, cats_o, fotos_gh, simular, segredos):
-    api = S.Api(S.resolver_loja(loja["ref"]), loja["token"], loja["titulo"])
+def montar_loja(loja, prods_o, cats_o, fotos_gh, simular, segredos, reg):
+    sid = S.resolver_loja(loja["ref"])
+    api = S.Api(sid, loja["token"], loja["titulo"])
     prods_d = listar(api, "products", "id,variants")
     tem = {S.norm_sku(v.get("sku")) for p in prods_d for v in p.get("variants", []) if v.get("sku")}
+    # proteção contra duplicação: o que o robô já criou nesta loja nunca é criado de novo
+    tem |= RG.skus_criados(reg, sid)
     faltam = [p for p in prods_o
               if not any(S.norm_sku(v.get("sku")) in tem for v in p.get("variants") or [])
               and any(v.get("sku") for v in p.get("variants") or [])]
@@ -146,9 +150,19 @@ def montar_loja(loja, prods_o, cats_o, fotos_gh, simular, segredos):
         sku = next((v.get("sku") for v in p.get("variants") or [] if v.get("sku")), "")
         if simular:
             linhas.append([loja["titulo"], sku, len(corpo.get("images", [])), fonte or "sem foto", "simulado"]); continue
-        ok, _, erro = criar(api, corpo)
+        ok, j, erro = criar(api, corpo)
         if ok:
             criados += 1
+            vs_ids = [v.get("id") for v in (j or {}).get("variants") or []]
+            mem = RG.loja(reg, sid)["variantes"]
+            for vo, vid in zip(corpo["variants"], vs_ids):
+                if vid and vo.get("sku"):
+                    mem[str(vid)] = S.norm_sku(vo["sku"])
+            if not vs_ids:  # resposta sem variantes: guarda ao menos o SKU para não duplicar
+                for vo in corpo["variants"]:
+                    if vo.get("sku"): mem["p%s-%s" % ((j or {}).get("id"), S.norm_sku(vo["sku"]))] = S.norm_sku(vo["sku"])
+            if criados % 50 == 0:
+                RG.salvar(reg)
             linhas.append([loja["titulo"], sku, len(corpo.get("images", [])), fonte or "sem foto", "criado"])
         else:
             falhas.append((sku, erro)); linhas.append([loja["titulo"], sku, 0, "", "FALHA " + erro])
@@ -181,12 +195,16 @@ def main():
     prods_o = listar(api_o, "products")
     cats_o = listar(api_o, "categories")
     print(f"  {len(prods_o)} produtos, {len(cats_o)} categorias.", flush=True)
+    reg = RG.carregar()
+    reg["skus_santo_axe"] += [S.norm_sku(v.get("sku")) for p in prods_o for v in p.get("variants") or [] if v.get("sku")]
 
     resumo, linhas, erro = [], [], False
     for loja in lojas:
         print(f"\n== {loja['titulo']} ==", flush=True)
         try:
-            r = montar_loja(loja, prods_o, cats_o, fotos_gh, simular, segredos)
+            r = montar_loja(loja, prods_o, cats_o, fotos_gh, simular, segredos, reg)
+            if not simular:
+                RG.salvar(reg)
             linhas += r["linhas"]
             resumo.append([loja["titulo"], r["faltavam"], r["cats"], r["criados"], len(r["falhas"]), ""])
             if r["falhas"]:
@@ -202,6 +220,8 @@ def main():
             if not simular:
                 L.avisar(segredos, loja, status="Erro: " + str(e)[:200])
 
+    if not simular:
+        RG.salvar(reg)
     with open("relatorio_montagem.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["Loja", "SKU", "Fotos", "Origem da foto", "Situação"])
