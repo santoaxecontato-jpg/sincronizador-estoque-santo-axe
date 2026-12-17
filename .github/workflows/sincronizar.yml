@@ -38,6 +38,13 @@ jobs:
           SEGREDOS: ${{ toJSON(secrets) }}
           SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular || 'false' }}
         run: python sincronizar.py
+      - name: Colocar fotos em produtos que estão sem nenhuma foto
+        continue-on-error: true
+        env:
+          SEGREDOS: ${{ toJSON(secrets) }}
+          LOJA: TODAS
+          SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular || 'false' }}
+        run: python fotos.py
       - name: Guardar memória do robô
         if: always()
         run: |
@@ -56,5 +63,6 @@ jobs:
           path: |
             relatorio.csv
             relatorio_montagem.csv
+            relatorio_fotos.csv
           retention-days: 30
           if-no-files-found: ignore
