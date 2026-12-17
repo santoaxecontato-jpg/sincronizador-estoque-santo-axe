@@ -5,10 +5,10 @@
 1. O revendedor abre o **link de instalação** do app "Santo Axé Revenda" e clica em **Aceitar**.
 2. O **Conector** (Google Apps Script, pasta `conector/`) recebe a autorização. Ele guarda a chave da loja e coloca o revendedor
    na planilha **Revendedores Santo Axé**, no seu Google Drive.
-3. Em até 1 hora, o robô **Montar loja de revendedor** cria na loja dele todas as categorias e todos os produtos da Santo Axé.
+3. Em até 1 hora (o **relógio do Conector** verifica de hora em hora se há loja nova), o robô **Montar loja de revendedor** cria na loja dele todas as categorias e todos os produtos da Santo Axé.
    Os produtos levam nome, descrição, variações, preço, peso, medidas, SKU, código de barras, tags, SEO, estoque e **as mesmas fotos**.
    Quando o produto não tem foto na Santo Axé, o robô usa a do GitHub.
-4. **A cada 3 horas**, o robô **Sincronizar estoque**:
+4. **A cada 3 horas** (disparado pelo relógio do Conector; o GitHub só tem uma rodada diária de reserva), o robô **Sincronizar estoque**:
    - cria nas lojas os **produtos novos** da Santo Axé;
    - copia o **estoque**. Item esgotado na Santo Axé fica com estoque 0 ("Esgotado") na loja do revendedor;
    - deixa **"Esgotado"** o produto que **saiu** da loja Santo Axé.
@@ -108,3 +108,9 @@ Quando a opção de preço está ligada, o robô copia o preço normal da varian
 | SKU não existe | Não altera e aparece no relatório |
 
 Limites da API Nuvemshop respeitados: até 2 requisições por segundo e até 50 variantes por gravação. Só grava os itens cujo estoque mudou.
+
+### Relógio e segurança
+- O relógio fica no Conector (Apps Script): gatilhos `tarefaHoraria` e `tarefa3Horas`, criados pela função `instalarAgendamentos`.
+  Ele usa a propriedade `GITHUB_TOKEN`, um token fine-grained sem expiração, só deste repositório, com Actions: Read and write.
+- **IPs permitidos (Portal de Parceiros › app 59284):** bloqueio ativado para as redes AS8075 (GitHub Actions/Azure)
+  e AS15169 (Google), apenas dos EUA.
