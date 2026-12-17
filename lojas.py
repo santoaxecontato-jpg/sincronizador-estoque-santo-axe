@@ -28,6 +28,8 @@ def carregar(segredos):
         if isinstance(dados, dict) and dados.get("erro"):
             raise RuntimeError("Conector recusou: " + dados["erro"])
         for d in dados:
+            if os.environ.get("GITHUB_ACTIONS") and d.get("token"):
+                print(f"::add-mask::{d['token']}", flush=True)
             cfg = {"nome": "LOJA_" + re.sub(r"\W+", "_", (d.get("nome") or d["id"])).strip("_").upper(),
                    "titulo": d.get("nome") or d["id"], "ref": str(d["id"]), "token": d["token"],
                    "ativo": d.get("ativo", True), "montada": d.get("montada", ""), "fonte": "conector"}

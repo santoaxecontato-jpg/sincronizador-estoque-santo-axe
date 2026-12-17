@@ -1,5 +1,5 @@
 """
-Memória do robô (arquivo dados/registro.json, versionado no repositório privado).
+Memória do robô (arquivo dados/registro.json, versionado).
 
 - skus_santo_axe: todos os SKUs que já existiram na loja Santo Axé. Se um deles sumir da Santo Axé,
   o sincronizador zera o estoque nas lojas dos revendedores (fica "Esgotado").

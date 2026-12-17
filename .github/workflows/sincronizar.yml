@@ -21,6 +21,8 @@ jobs:
   sincronizar:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      CACHE_PRODUTOS: ${{ runner.temp }}/produtos   # cada loja é lida uma vez só por rodada
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,6 +45,7 @@ jobs:
         env:
           SEGREDOS: ${{ toJSON(secrets) }}
           LOJA: TODAS
+          FOTOS_INTERVALO_H: "20"   # no máximo 1x por dia
           SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular || 'false' }}
         run: python fotos.py
       - name: Guardar memória do robô

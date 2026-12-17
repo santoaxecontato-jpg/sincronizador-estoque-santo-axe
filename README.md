@@ -114,3 +114,8 @@ Limites da API Nuvemshop respeitados: até 2 requisições por segundo e até 50
   Ele usa a propriedade `GITHUB_TOKEN`, um token fine-grained sem expiração, só deste repositório, com Actions: Read and write.
 - **IPs permitidos (Portal de Parceiros › app 59284):** bloqueio ativado para as redes AS8075 (GitHub Actions/Azure)
   e AS15169 (Google), apenas dos EUA.
+
+## Desempenho e segurança (repositório público)
+- Na rotina automática cada loja é lida **uma vez só por rodada** (`CACHE_PRODUTOS`): montagem, estoque e fotos reaproveitam a mesma leitura. Se a montagem cria produtos, a leitura daquela loja é refeita.
+- A verificação de fotos roda **no máximo 1x por dia** (`FOTOS_INTERVALO_H=20`) e só coloca foto em produto que está **sem nenhuma foto**; produto com foto nunca é alterado.
+- O repositório pode ser público: tokens e chaves ficam só nos Segredos do GitHub e nas propriedades do Conector do Google. Os tokens recebidos do Conector são mascarados nos logs (`::add-mask::`). E-mails e dados dos revendedores ficam só na planilha do Google.

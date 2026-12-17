@@ -76,20 +76,58 @@ class Api:
 
     def produtos(self):
         """Todos os produtos (id + variantes), paginando."""
-        out, page = [], 1
-        while True:
-            st, j = self.req("GET", f"/products?per_page={PER_PAGE}&page={page}&fields=id,variants")
-            if st == 404:                      # passou da última página
-                break
-            if st == 401 or st == 403:
-                raise PermissionError(f"[{self.nome}] token recusado (HTTP {st}). Confira o token e a permissão de Produtos.")
-            if st != 200:
-                raise RuntimeError(f"[{self.nome}] erro ao listar produtos (HTTP {st}): {j}")
-            out += j
-            if len(j) < PER_PAGE:
-                break
-            page += 1
-        return out
+        return listar_produtos(self, "id,variants")
+
+
+# ---------------------------------------------------------------- leitura única por rodada
+# Na rotina automática, montagem, estoque e fotos rodam em sequência no mesmo job. Com CACHE_PRODUTOS
+# apontando para uma pasta temporária, cada loja é lida UMA vez por rodada e a leitura é reaproveitada.
+CACHE_BASE = {"id", "variants", "images"}
+
+
+def _cache_arq(api):
+    d = os.environ.get("CACHE_PRODUTOS", "")
+    return os.path.join(d, re.sub(r"\W+", "_", api.base) + ".json") if d else ""
+
+
+def invalidar_cache(api):
+    arq = _cache_arq(api)
+    if arq and os.path.exists(arq):
+        os.remove(arq)
+
+
+def listar_produtos(api, campos="id,variants"):
+    pedidos = {c.strip() for c in campos.split(",") if c.strip()}
+    arq = _cache_arq(api)
+    if arq:
+        try:
+            with open(arq, encoding="utf-8") as f:
+                c = json.load(f)
+            if pedidos <= set(c["campos"]):
+                return c["prods"]
+        except (OSError, ValueError, KeyError):
+            pass
+        pedidos |= CACHE_BASE
+    out, page = [], 1
+    while True:
+        st, j = api.req("GET", f"/products?per_page={PER_PAGE}&page={page}&fields={','.join(sorted(pedidos))}")
+        if st == 404:                      # passou da última página
+            break
+        if st == 401 or st == 403:
+            raise PermissionError(f"[{api.nome}] token recusado (HTTP {st}). O app foi desinstalado ou está sem permissão de Produtos.")
+        if st != 200:
+            raise RuntimeError(f"[{api.nome}] erro ao listar produtos (HTTP {st}): {j}")
+        out += j
+        if len(j) < PER_PAGE:
+            break
+        page += 1
+    if arq:
+        os.makedirs(os.path.dirname(arq), exist_ok=True)
+        tmp = arq + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"campos": sorted(pedidos), "prods": out}, f)
+        os.replace(tmp, arq)
+    return out
 
 
 # ---------------------------------------------------------------- lojas

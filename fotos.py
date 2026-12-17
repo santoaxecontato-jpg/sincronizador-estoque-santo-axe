@@ -55,24 +55,18 @@ def planejar_fotos(prods_destino, origem, mapa):
 
 
 def listar(api, campos):
-    out, page = [], 1
-    while True:
-        st, j = api.req("GET", f"/products?per_page={S.PER_PAGE}&page={page}&fields={campos}")
-        if st == 404:
-            break
-        if st in (401, 403):
-            raise PermissionError(f"[{api.nome}] token recusado (HTTP {st}). Confira o token e a permissão de Produtos.")
-        if st != 200:
-            raise RuntimeError(f"[{api.nome}] erro ao listar produtos (HTTP {st}): {j}")
-        out += j
-        if len(j) < S.PER_PAGE:
-            break
-        page += 1
-    return out
+    return S.listar_produtos(api, campos)
 
 
 def main():
     simular = "--simular" in sys.argv or os.environ.get("SIMULAR", "").lower() in ("1", "true", "sim")
+    # Na rotina automática a verificação de fotos roda no máximo 1x a cada FOTOS_INTERVALO_H horas.
+    import registro as RG, time
+    intervalo = float(os.environ.get("FOTOS_INTERVALO_H") or 0)
+    reg = RG.carregar() if intervalo else None
+    if intervalo and not simular and time.time() - reg.get("fotos_em", 0) < intervalo * 3600:
+        print(f"Verificação de fotos já feita nas últimas {intervalo:g} h. Nada a fazer agora.")
+        return
     segredos = json.loads(os.environ.get("SEGREDOS") or "{}")
     import lojas as L
     origem_cfg, lojas = L.carregar(segredos)
@@ -143,6 +137,10 @@ def main():
     print("\n" + txt)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(txt + "\n")
+    if intervalo and not simular and not erro:
+        reg = RG.carregar()
+        reg["fotos_em"] = time.time()
+        RG.salvar(reg)
     sys.exit(1 if erro else 0)
 
 

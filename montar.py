@@ -26,6 +26,8 @@ CAMPOS_VARIANTE = ["price", "promotional_price", "stock_management", "stock", "w
 
 
 def listar(api, recurso, campos=None):
+    if recurso == "products" and campos:
+        return S.listar_produtos(api, campos)
     out, page = [], 1
     while True:
         q = f"/{recurso}?per_page={S.PER_PAGE}&page={page}" + (f"&fields={campos}" if campos else "")
@@ -267,6 +269,8 @@ def montar_loja(loja, prep, prods_o, cats_o, fotos_gh, simular, segredos, reg):
             if feitos % 200 == 0:
                 print(f"  [{loja['titulo']}] … {feitos}/{len(faltam)}", flush=True)
                 L.avisar(segredos, loja, status=f"Montando: {feitos}/{len(faltam)} produtos…")
+    if criados:
+        S.invalidar_cache(api)   # a loja mudou: a próxima etapa lê de novo
     return {"criados": criados, "falhas": falhas, "cats": n_cat, "linhas": linhas, "faltavam": len(faltam)}
 
 
