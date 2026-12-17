@@ -1,0 +1,26 @@
+name: Relatório de produtos sem foto
+
+on:
+  workflow_dispatch:
+
+jobs:
+  relatorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gerar relatório
+        env:
+          SEGREDOS: ${{ toJSON(secrets) }}
+        run: python relatorio_fotos_lojas.py
+      - name: Guardar relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-sem-foto
+          path: relatorio_sem_foto.json
+          retention-days: 30
+          if-no-files-found: ignore
