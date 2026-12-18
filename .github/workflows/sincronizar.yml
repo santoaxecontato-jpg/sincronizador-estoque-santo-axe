@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      CACHE_PRODUTOS: ${{ runner.temp }}/produtos   # cada loja é lida uma vez só por rodada
+      CACHE_PRODUTOS: /tmp/cache-produtos   # cada loja é lida uma vez só por rodada
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
