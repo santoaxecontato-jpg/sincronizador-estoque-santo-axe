@@ -1,0 +1,33 @@
+name: Corrigir código de barras (EAN)
+
+on:
+  workflow_dispatch:
+    inputs:
+      loja:
+        description: "ID da loja, ORIGEM (só a Santo Axé) ou TODAS"
+        required: true
+        default: "TODAS"
+      simular:
+        description: "Só simular (mostra quantos EANs seriam corrigidos, sem gravar)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: montar
+  cancel-in-progress: false
+
+jobs:
+  ean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Corrigir EAN
+        env:
+          SEGREDOS: '{"CONECTOR_URL": "${{ secrets.CONECTOR_URL }}", "CONECTOR_CHAVE": "${{ secrets.CONECTOR_CHAVE }}"}'
+          LOJA: ${{ inputs.loja }}
+          SIMULAR: ${{ inputs.simular }}
+        run: python corrigir_ean.py

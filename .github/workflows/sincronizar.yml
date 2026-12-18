@@ -48,6 +48,13 @@ jobs:
           FOTOS_INTERVALO_H: "20"   # no máximo 1x por dia
           SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular || 'false' }}
         run: python fotos.py
+      - name: Corrigir EAN quebrado ou vazio (pelo EAN do Bling)
+        continue-on-error: true
+        env:
+          SEGREDOS: '{"CONECTOR_URL": "${{ secrets.CONECTOR_URL }}", "CONECTOR_CHAVE": "${{ secrets.CONECTOR_CHAVE }}"}'
+          LOJA: TODAS
+          SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular || 'false' }}
+        run: python corrigir_ean.py
       - name: Guardar memória do robô
         if: always()
         run: |
