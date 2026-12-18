@@ -17,7 +17,7 @@ jobs:
           python-version: "3.12"
       - name: Gerar relatório
         env:
-          SEGREDOS: ${{ toJSON(secrets) }}
+          SEGREDOS: '{"CONECTOR_URL": "${{ secrets.CONECTOR_URL }}", "CONECTOR_CHAVE": "${{ secrets.CONECTOR_CHAVE }}"}'
         run: python relatorio_fotos_lojas.py
       - name: Salvar no repositório
         run: |

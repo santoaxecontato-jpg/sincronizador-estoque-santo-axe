@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
       - name: Copiar fotos
         env:
-          SEGREDOS: ${{ toJSON(secrets) }}
+          SEGREDOS: '{"CONECTOR_URL": "${{ secrets.CONECTOR_URL }}", "CONECTOR_CHAVE": "${{ secrets.CONECTOR_CHAVE }}"}'
           LOJA: ${{ inputs.loja }}
           SIMULAR: ${{ inputs.simular }}
         run: python fotos.py

@@ -30,7 +30,7 @@ jobs:
           python-version: "3.12"
       - name: Montar
         env:
-          SEGREDOS: ${{ toJSON(secrets) }}
+          SEGREDOS: '{"CONECTOR_URL": "${{ secrets.CONECTOR_URL }}", "CONECTOR_CHAVE": "${{ secrets.CONECTOR_CHAVE }}"}'
           LOJA: ${{ inputs.loja || 'PENDENTES' }}
           SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular || 'false' }}
         run: python montar.py

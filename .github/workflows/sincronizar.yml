@@ -31,19 +31,19 @@ jobs:
       - name: Criar produtos novos da Santo Axé nas lojas
         continue-on-error: true
         env:
-          SEGREDOS: ${{ toJSON(secrets) }}
+          SEGREDOS: '{"CONECTOR_URL": "${{ secrets.CONECTOR_URL }}", "CONECTOR_CHAVE": "${{ secrets.CONECTOR_CHAVE }}"}'
           LOJA: TODAS
           SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular || 'false' }}
         run: python montar.py
       - name: Sincronizar
         env:
-          SEGREDOS: ${{ toJSON(secrets) }}
+          SEGREDOS: '{"CONECTOR_URL": "${{ secrets.CONECTOR_URL }}", "CONECTOR_CHAVE": "${{ secrets.CONECTOR_CHAVE }}"}'
           SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular || 'false' }}
         run: python sincronizar.py
       - name: Colocar fotos em produtos que estão sem nenhuma foto
         continue-on-error: true
         env:
-          SEGREDOS: ${{ toJSON(secrets) }}
+          SEGREDOS: '{"CONECTOR_URL": "${{ secrets.CONECTOR_URL }}", "CONECTOR_CHAVE": "${{ secrets.CONECTOR_CHAVE }}"}'
           LOJA: TODAS
           FOTOS_INTERVALO_H: "20"   # no máximo 1x por dia
           SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular || 'false' }}
