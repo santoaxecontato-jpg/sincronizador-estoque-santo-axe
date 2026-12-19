@@ -114,7 +114,7 @@ def listar_produtos(api, campos="id,variants"):
         if st == 404:                      # passou da última página
             break
         if st == 401 or st == 403:
-            raise PermissionError(f"[{api.nome}] token recusado (HTTP {st}). O app foi desinstalado ou está sem permissão de Produtos.")
+            raise PermissionError(f"[{api.nome}] acesso recusado (HTTP {st}): {str(j)[:300]}")
         if st != 200:
             raise RuntimeError(f"[{api.nome}] erro ao listar produtos (HTTP {st}): {j}")
         out += j
