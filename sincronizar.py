@@ -114,6 +114,10 @@ def listar_produtos(api, campos="id,variants"):
         if st == 404:                      # passou da última página
             break
         if st == 401 or st == 403:
+            try:   # marca para a rotina tentar de novo em outra máquina (lista de IPs da Nuvemshop)
+                open(os.environ.get("MARCA_RECUSA", "/tmp/acesso_recusado"), "a").write(f"{api.nome} {st}\n")
+            except OSError:
+                pass
             raise PermissionError(f"[{api.nome}] acesso recusado (HTTP {st}): {str(j)[:300]}")
         if st != 200:
             raise RuntimeError(f"[{api.nome}] erro ao listar produtos (HTTP {st}): {j}")

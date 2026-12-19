@@ -9,6 +9,9 @@ on:
         description: "Só simular (mostra o que mudaria, sem gravar nada)"
         type: boolean
         default: true
+      tentativa:
+        description: "Uso interno: número da tentativa (a rotina repete 1x sozinha se a Nuvemshop recusar o acesso)"
+        default: "1"
 
 concurrency:
   group: montar
@@ -16,6 +19,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   sincronizar:
@@ -79,3 +83,15 @@ jobs:
             relatorio_fotos.csv
           retention-days: 30
           if-no-files-found: ignore
+      - name: Tentar de novo em outra máquina se a Nuvemshop recusou o acesso
+        if: failure() && (inputs.tentativa || '1') == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular || 'false' }}
+        run: |
+          if [ -f /tmp/acesso_recusado ]; then
+            echo "Acesso recusado pela Nuvemshop ($(cat /tmp/acesso_recusado | tr '\n' ' ')). Disparando nova tentativa."
+            gh workflow run sincronizar.yml --ref main -f simular="$SIMULAR" -f tentativa=2
+          else
+            echo "Falha por outro motivo; sem nova tentativa automática."
+          fi
