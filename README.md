@@ -112,7 +112,7 @@ Limites da API Nuvemshop respeitados: até 2 requisições por segundo e até 50
 ### Relógio e segurança
 - O relógio fica no Conector (Apps Script): gatilhos `tarefaHoraria` e `tarefa3Horas`, criados pela função `instalarAgendamentos`.
   Ele usa a propriedade `GITHUB_TOKEN`, um token fine-grained sem expiração, só deste repositório, com Actions: Read and write.
-- **IPs permitidos (Portal de Parceiros › app 59284):** bloqueio ativado para as redes AS8075 (GitHub Actions/Azure)
+- **IPs permitidos (Portal de Parceiros › app 59284):** bloqueio ativado para as redes AS8075 (GitHub Actions/Azure), AS16509 e AS14618 (GitHub Actions/Amazon AWS, desde 19/12)
   e AS15169 (Google), apenas dos EUA.
 
 ## Desempenho e segurança (repositório público)
