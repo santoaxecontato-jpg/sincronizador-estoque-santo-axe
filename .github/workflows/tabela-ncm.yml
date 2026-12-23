@@ -18,10 +18,14 @@ jobs:
           curl -sSL --max-time 300 -A "Mozilla/5.0" -o /tmp/ncm.json "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json?perfil=PUBLICO"
           python3 -c "import json;d=json.load(open('/tmp/ncm.json',encoding='utf-8'));n=d.get('Nomenclaturas',d);print(d.get('Data_Ultima_Atualizacao_NCM'), d.get('Ato'), len(n))"
           cp /tmp/ncm.json dados/tabela_ncm.json
+      - name: Baixar Convênio ICMS 142/2018 (tabela CEST, Confaz)
+        run: |
+          curl -sSL --max-time 300 -A "Mozilla/5.0" -o dados/convenio_142_18.html "https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18"
+          ls -l dados/convenio_142_18.html
       - name: Salvar no repositório
         run: |
           git config user.name "robo-santo-axe"
           git config user.email "robo-santo-axe@users.noreply.github.com"
-          git add dados/tabela_ncm.json
-          git commit -m "Tabela oficial de NCM (Siscomex)" || exit 0
+          git add dados/tabela_ncm.json dados/convenio_142_18.html
+          git commit -m "Tabela oficial de NCM (Siscomex) e Convênio 142/18 (CEST)" || exit 0
           git pull --rebase -q && git push -q
