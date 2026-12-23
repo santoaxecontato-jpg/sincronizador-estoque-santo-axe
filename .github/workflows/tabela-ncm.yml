@@ -1,0 +1,27 @@
+name: Baixar tabela oficial de NCM (Siscomex)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ncm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar tabela NCM vigente (Portal Único Siscomex)
+        run: |
+          mkdir -p dados
+          curl -sSL --max-time 300 -A "Mozilla/5.0" -o /tmp/ncm.json "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json?perfil=PUBLICO"
+          python3 -c "import json;d=json.load(open('/tmp/ncm.json',encoding='utf-8'));n=d.get('Nomenclaturas',d);print(d.get('Data_Ultima_Atualizacao_NCM'), d.get('Ato'), len(n))"
+          cp /tmp/ncm.json dados/tabela_ncm.json
+      - name: Salvar no repositório
+        run: |
+          git config user.name "robo-santo-axe"
+          git config user.email "robo-santo-axe@users.noreply.github.com"
+          git add dados/tabela_ncm.json
+          git commit -m "Tabela oficial de NCM (Siscomex)" || exit 0
+          git pull --rebase -q && git push -q
