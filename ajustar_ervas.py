@@ -14,7 +14,7 @@ from relatorio_fotos_lojas import nome_txt
 
 ERVA = re.compile(r"ERVA (EM )?PACOTINHO", re.I)
 CART = re.compile(r"\bCT\b|CARTELA", re.I)
-PESO = re.compile(r"Peso aproximado:\s*[\d.,]+\s*(?:a\s*[\d.,]+\s*)?(?:g|kg)\b", re.I)
+PESO = re.compile(r"(Peso aproximado:?)((?:\s|&nbsp;|<[^>]{0,80}>)*)[\d.,]+(?:\s|&nbsp;)*(?:a(?:\s|&nbsp;)*[\d.,]+(?:\s|&nbsp;)*)?(?:g|kg|gr|gramas)\b", re.I)
 
 
 def base(sku):
@@ -22,7 +22,8 @@ def base(sku):
 
 
 def novo_desc(d, txt):
-    return PESO.sub(f"Peso aproximado: {txt}", d) if isinstance(d, str) else {k: PESO.sub(f"Peso aproximado: {txt}", v or "") for k, v in (d or {}).items()}
+    f = lambda t: PESO.sub(lambda m: m.group(1) + (m.group(2) or " ") + txt, t or "")
+    return f(d) if isinstance(d, str) else {k: f(v) for k, v in (d or {}).items()}
 
 
 def main():
@@ -64,7 +65,10 @@ def main():
                 print("  ✖", v.get("sku"), st, str(j)[:150])
     ex = next(iter(alvo_u.values()), [(None, None)])[0][0]
     if ex:
-        print("Exemplo:", nome_txt(ex["name"]), "→", PESO.findall(nome_txt(ex.get("description"))), "vira 'Peso aproximado: 2 a 5 g'")
+        d0 = nome_txt(ex.get("description")); m = PESO.search(d0)
+        print("Exemplo:", nome_txt(ex["name"]), "| antes:", m.group(0) if m else "NÃO ACHADO", "| depois:", PESO.search(nome_txt(novo_desc(ex.get("description"), "2 a 5 g"))).group(0) if m else "-")
+        sem = [nome_txt(p["name"]) for l in alvo_u.values() for p, _ in l if not PESO.search(nome_txt(p.get("description")))] + [nome_txt(p["name"]) for p, _ in alvo_c if not PESO.search(nome_txt(p.get("description")))]
+        print(f"Descrições sem 'Peso aproximado' (só o peso muda): {len(sem)}", sem[:5])
     print(f"{'SIMULAÇÃO: ' if simular else ''}{feitos} variantes ajustadas, {falhas} falhas.")
     sys.exit(1 if falhas else 0)
 
