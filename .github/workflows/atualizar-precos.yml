@@ -1,6 +1,11 @@
 name: Atualizar preços da loja Santo Axé
 
 on:
+  push:                    # lista nova de preços: grava na hora
+    branches: [main]
+    paths: ["dados/precos.json"]
+  schedule:
+    - cron: "43 9 * * *"    # todo dia: confere e devolve o preço certo se algo voltou ao antigo
   workflow_dispatch:
     inputs:
       simular:
@@ -30,5 +35,5 @@ jobs:
       - name: Atualizar preços
         env:
           SEGREDOS: '{"CONECTOR_URL": "${{ secrets.CONECTOR_URL }}", "CONECTOR_CHAVE": "${{ secrets.CONECTOR_CHAVE }}"}'
-          SIMULAR: ${{ inputs.simular }}
+          SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular || 'false' }}
         run: python atualizar_precos.py

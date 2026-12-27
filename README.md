@@ -119,3 +119,7 @@ Limites da API Nuvemshop respeitados: até 2 requisições por segundo e até 50
 - Na rotina automática cada loja é lida **uma vez só por rodada** (`CACHE_PRODUTOS`): montagem, estoque e fotos reaproveitam a mesma leitura. Se a montagem cria produtos, a leitura daquela loja é refeita.
 - A verificação de fotos roda **no máximo 1x por dia** (`FOTOS_INTERVALO_H=20`) e só coloca foto em produto que está **sem nenhuma foto**; produto com foto nunca é alterado.
 - O repositório pode ser público: tokens e chaves ficam só nos Segredos do GitHub e nas propriedades do Conector do Google. Os tokens recebidos do Conector são mascarados nos logs (`::add-mask::`). E-mails e dados dos revendedores ficam só na planilha do Google.
+
+## Preços da loja Santo Axé
+
+`dados/precos.json` guarda, por SKU, `[preço anterior, preço certo]` (só preço de venda, nunca custo). Ao mudar o arquivo, a tarefa **Atualizar preços da loja Santo Axé** grava os aumentos na loja principal, e confere todo dia. Só troca quando o preço da loja é igual ao anterior; o que estiver diferente aparece no relatório.

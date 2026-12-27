@@ -6,12 +6,15 @@ Travas:
 - nunca grava em loja de revendedor;
 - só troca quando o preço atual da loja é igual ao preco_anterior; se alguém já mudou, não mexe e avisa;
 - nunca baixa preço;
+- em lista com mais de VALIDADE dias, a conferência diária só avisa, não grava;
 - não envia custo de compra (o arquivo, público, só pode ter preço de venda).
 Usa PATCH /products/stock-price, até 50 variantes por chamada. SIMULAR=true só mostra.
 """
-import json, os, sys
+import datetime, json, os, sys
 import sincronizar as S
 import lojas as L
+
+VALIDADE = 30
 
 
 def planejar(prods, precos):
@@ -40,6 +43,9 @@ def main():
     simular = os.environ.get("SIMULAR", "true").lower() not in ("0", "false", "nao", "não")
     here = os.path.dirname(os.path.abspath(__file__))
     d = json.load(open(os.path.join(here, "dados", "precos.json"), encoding="utf-8"))
+    idade = (datetime.date.today() - datetime.date.fromisoformat(d["data"])).days
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and idade > VALIDADE:
+        print(f"Lista com {idade} dias: só conferência."); simular = True
     origem, _ = L.carregar(json.loads(os.environ.get("SEGREDOS") or "{}"))
     api = S.Api(S.resolver_loja(origem["ref"]), origem["token"], "Santo Axé")
     upd, ja, div, fora = planejar(S.listar_produtos(api, "id,variants"), d["precos"])
