@@ -1,0 +1,34 @@
+name: Atualizar preços da loja Santo Axé
+
+on:
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: "Só simular (mostra os preços que mudariam, sem gravar)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: montar
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  precos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Endereço de internet desta máquina (para a lista de IPs da Nuvemshop)
+        continue-on-error: true
+        run: curl -s --max-time 10 https://ipinfo.io/json | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('ip'),d.get('org'),d.get('country'),d.get('region'))"
+      - name: Atualizar preços
+        env:
+          SEGREDOS: '{"CONECTOR_URL": "${{ secrets.CONECTOR_URL }}", "CONECTOR_CHAVE": "${{ secrets.CONECTOR_CHAVE }}"}'
+          SIMULAR: ${{ inputs.simular }}
+        run: python atualizar_precos.py
