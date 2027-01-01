@@ -1,0 +1,39 @@
+name: Relatório de produtos duplicados
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  relatorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Gerar relatório
+        env:
+          SEGREDOS: '{"CONECTOR_URL": "${{ secrets.CONECTOR_URL }}", "CONECTOR_CHAVE": "${{ secrets.CONECTOR_CHAVE }}"}'
+        run: python relatorio_duplicados.py
+      - name: Salvar no repositório
+        run: |
+          true
+          git config user.name "robo-santo-axe"
+          git config user.email "robo-santo-axe@users.noreply.github.com"
+          git add dados/duplicados.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Relatório de produtos duplicados"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1
+      - name: Guardar relatório
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: codigos-barras
+          path: dados/duplicados.json
+          retention-days: 30
+          if-no-files-found: ignore
