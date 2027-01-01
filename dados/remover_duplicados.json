@@ -1,0 +1,640 @@
+[
+ {
+  "id": 381315216,
+  "nome": "OTA YANGUI BRUTO (PEDRA DE EXU) KG",
+  "skus": [
+   "GER-00469-02"
+  ],
+  "fica_id": 376134251,
+  "fica_skus": [
+   "GER-00469"
+  ]
+ },
+ {
+  "id": 376137053,
+  "nome": "BANHO EM ERVA CONTRA OLHO GORDO",
+  "skus": [
+   "1701-BANHO-41"
+  ],
+  "fica_id": 376136861,
+  "fica_skus": [
+   "BAN-00017"
+  ]
+ },
+ {
+  "id": 376137057,
+  "nome": "BANHO EM ERVA 21 ERVAS",
+  "skus": [
+   "1701-BANHO-42"
+  ],
+  "fica_id": 376136867,
+  "fica_skus": [
+   "BAN-00001"
+  ]
+ },
+ {
+  "id": 376136870,
+  "nome": "BANHO EM ERVA ABRE CAMINHO",
+  "skus": [
+   "BAN-00002"
+  ],
+  "fica_id": 376137061,
+  "fica_skus": [
+   "1701-BANHO-43"
+  ]
+ },
+ {
+  "id": 376137065,
+  "nome": "BANHO EM ERVA AMOR",
+  "skus": [
+   "BAN-00003"
+  ],
+  "fica_id": 376136876,
+  "fica_skus": [
+   "BAN-00005"
+  ]
+ },
+ {
+  "id": 376137069,
+  "nome": "BANHO EM ERVA ANJO DA GUARDA",
+  "skus": [
+   "BAN-00004"
+  ],
+  "fica_id": 376136881,
+  "fica_skus": [
+   "BAN-00006"
+  ]
+ },
+ {
+  "id": 376136885,
+  "nome": "BANHO EM ERVA ATRACAO",
+  "skus": [
+   "BAN-00007"
+  ],
+  "fica_id": 376137074,
+  "fica_skus": [
+   "1701-BANHO-46"
+  ]
+ },
+ {
+  "id": 376136890,
+  "nome": "BANHO EM ERVA BONS NEGOCIOS",
+  "skus": [
+   "BAN-00008"
+  ],
+  "fica_id": 376137077,
+  "fica_skus": [
+   "1701-BANHO-47"
+  ]
+ },
+ {
+  "id": 376136893,
+  "nome": "BANHO EM ERVA CHAMA DINHEIRO",
+  "skus": [
+   "BAN-00009"
+  ],
+  "fica_id": 376137081,
+  "fica_skus": [
+   "1701-BANHO-48"
+  ]
+ },
+ {
+  "id": 376136897,
+  "nome": "BANHO EM ERVA CHAMA FREGUES",
+  "skus": [
+   "BAN-00010"
+  ],
+  "fica_id": 376137085,
+  "fica_skus": [
+   "1701-BANHO-49"
+  ]
+ },
+ {
+  "id": 376136899,
+  "nome": "BANHO EM ERVA CHAMA HOMEM",
+  "skus": [
+   "BAN-00011"
+  ],
+  "fica_id": 376137090,
+  "fica_skus": [
+   "1701-BANHO-50"
+  ]
+ },
+ {
+  "id": 376136903,
+  "nome": "BANHO EM ERVA CHAMA MULHER",
+  "skus": [
+   "BAN-00012"
+  ],
+  "fica_id": 376137094,
+  "fica_skus": [
+   "1701-BANHO-51"
+  ]
+ },
+ {
+  "id": 376136907,
+  "nome": "BANHO EM ERVA CIGANO",
+  "skus": [
+   "BAN-00013"
+  ],
+  "fica_id": 376137101,
+  "fica_skus": [
+   "1701-BANHO-52"
+  ]
+ },
+ {
+  "id": 376137104,
+  "nome": "BANHO EM ERVA COMIGO N. PODE",
+  "skus": [
+   "1701-BANHO-53"
+  ],
+  "fica_id": 376136913,
+  "fica_skus": [
+   "BAN-00014"
+  ]
+ },
+ {
+  "id": 376136917,
+  "nome": "BANHO EM ERVA COMPLETO",
+  "skus": [
+   "BAN-00015"
+  ],
+  "fica_id": 376137109,
+  "fica_skus": [
+   "1701-BANHO-54"
+  ]
+ },
+ {
+  "id": 376136923,
+  "nome": "BANHO EM ERVA CONTRA INVEJA",
+  "skus": [
+   "BAN-00016"
+  ],
+  "fica_id": 376137111,
+  "fica_skus": [
+   "1701-BANHO-55"
+  ]
+ },
+ {
+  "id": 376137114,
+  "nome": "BANHO EM ERVA CONTRA O. GRANDE",
+  "skus": [
+   "1701-BANHO-56"
+  ],
+  "fica_id": 376136930,
+  "fica_skus": [
+   "1701-BANHO-16"
+  ]
+ },
+ {
+  "id": 376137117,
+  "nome": "BANHO EM ERVA COSME E DAMIAO",
+  "skus": [
+   "1701-BANHO-57"
+  ],
+  "fica_id": 376136935,
+  "fica_skus": [
+   "BAN-00019"
+  ]
+ },
+ {
+  "id": 376137120,
+  "nome": "BANHO EM ERVA DAMA DA NOITE",
+  "skus": [
+   "1701-BANHO-58"
+  ],
+  "fica_id": 376136939,
+  "fica_skus": [
+   "BAN-00018"
+  ]
+ },
+ {
+  "id": 376136945,
+  "nome": "BANHO EM ERVA DEFESA",
+  "skus": [
+   "BAN-00021"
+  ],
+  "fica_id": 376137125,
+  "fica_skus": [
+   "1701-BANHO-59"
+  ]
+ },
+ {
+  "id": 376136949,
+  "nome": "BANHO EM ERVA DESCARREGO",
+  "skus": [
+   "BAN-00023"
+  ],
+  "fica_id": 376137128,
+  "fica_skus": [
+   "1701-BANHO-60"
+  ]
+ },
+ {
+  "id": 376137131,
+  "nome": "BANHO EM ERVA HEI DE VENCER",
+  "skus": [
+   "1701-BANHO-61"
+  ],
+  "fica_id": 376136955,
+  "fica_skus": [
+   "BAN-00025"
+  ]
+ },
+ {
+  "id": 376136959,
+  "nome": "BANHO EM ERVA IANSA",
+  "skus": [
+   "BAN-00024"
+  ],
+  "fica_id": 376137135,
+  "fica_skus": [
+   "1701-BANHO-62"
+  ]
+ },
+ {
+  "id": 376136963,
+  "nome": "BANHO EM ERVA IEMANJA",
+  "skus": [
+   "BAN-00027"
+  ],
+  "fica_id": 376137142,
+  "fica_skus": [
+   "1701-BANHO-63"
+  ]
+ },
+ {
+  "id": 376136968,
+  "nome": "BANHO EM ERVA LIMPEZA",
+  "skus": [
+   "BAN-00029"
+  ],
+  "fica_id": 376137148,
+  "fica_skus": [
+   "1701-BANHO-64"
+  ]
+ },
+ {
+  "id": 376136971,
+  "nome": "BANHO EM ERVA OGUM",
+  "skus": [
+   "BAN-00028"
+  ],
+  "fica_id": 376137156,
+  "fica_skus": [
+   "1701-BANHO-65"
+  ]
+ },
+ {
+  "id": 376136977,
+  "nome": "BANHO EM ERVA OXALA",
+  "skus": [
+   "BAN-00031"
+  ],
+  "fica_id": 376137170,
+  "fica_skus": [
+   "1701-BANHO-66"
+  ]
+ },
+ {
+  "id": 376136979,
+  "nome": "BANHO EM ERVA OXOSSI",
+  "skus": [
+   "BAN-00032"
+  ],
+  "fica_id": 376137175,
+  "fica_skus": [
+   "1701-BANHO-67"
+  ]
+ },
+ {
+  "id": 376136985,
+  "nome": "BANHO EM ERVA OXUM",
+  "skus": [
+   "BAN-00033"
+  ],
+  "fica_id": 376137179,
+  "fica_skus": [
+   "1701-BANHO-68"
+  ]
+ },
+ {
+  "id": 376136990,
+  "nome": "BANHO EM ERVA PAIXAO",
+  "skus": [
+   "BAN-00034"
+  ],
+  "fica_id": 376137183,
+  "fica_skus": [
+   "1701-BANHO-69"
+  ]
+ },
+ {
+  "id": 376136996,
+  "nome": "BANHO EM ERVA POMBA GIRA",
+  "skus": [
+   "BAN-00035"
+  ],
+  "fica_id": 376137188,
+  "fica_skus": [
+   "1701-BANHO-70"
+  ]
+ },
+ {
+  "id": 376137004,
+  "nome": "BANHO EM ERVA PROSPERIDADE",
+  "skus": [
+   "BAN-00036"
+  ],
+  "fica_id": 376137194,
+  "fica_skus": [
+   "1701-BANHO-71"
+  ]
+ },
+ {
+  "id": 376137008,
+  "nome": "BANHO EM ERVA PROTECAO",
+  "skus": [
+   "BAN-00037"
+  ],
+  "fica_id": 376137203,
+  "fica_skus": [
+   "1701-BANHO-72"
+  ]
+ },
+ {
+  "id": 376137012,
+  "nome": "BANHO EM ERVA QUEBRA DEMANDA",
+  "skus": [
+   "BAN-00038"
+  ],
+  "fica_id": 376137205,
+  "fica_skus": [
+   "1701-BANHO-73"
+  ]
+ },
+ {
+  "id": 376137019,
+  "nome": "BANHO EM ERVA RIQUEZA",
+  "skus": [
+   "BAN-00039"
+  ],
+  "fica_id": 376137213,
+  "fica_skus": [
+   "1701-BANHO-74"
+  ]
+ },
+ {
+  "id": 376137218,
+  "nome": "BANHO EM ERVA VENCE TUDO",
+  "skus": [
+   "1701-BANHO-79"
+  ],
+  "fica_id": 376137035,
+  "fica_skus": [
+   "1701-BANHO-39"
+  ]
+ },
+ {
+  "id": 383276834,
+  "nome": "BREU KG",
+  "skus": [
+   "DEF.K-00004-02"
+  ],
+  "fica_id": 376568925,
+  "fica_skus": [
+   "DEF.K-00004"
+  ]
+ },
+ {
+  "id": 383276840,
+  "nome": "DEFUMACAO COMPLETA PARA CARVAO KG",
+  "skus": [
+   "DEF.K-00006-02"
+  ],
+  "fica_id": 376568930,
+  "fica_skus": [
+   "DEF.K-00006"
+  ]
+ },
+ {
+  "id": 383276842,
+  "nome": "DEFUMACAO IMPORTADA (07 LINHAS) COLORIDA KG",
+  "skus": [
+   "DEF.K-00007-02"
+  ],
+  "fica_id": 376568935,
+  "fica_skus": [
+   "DEF.K-00007"
+  ]
+ },
+ {
+  "id": 383276846,
+  "nome": "DEFUMACAO POR KG (ALECRIM IMPORTADO)",
+  "skus": [
+   "DEF.K-00009-02"
+  ],
+  "fica_id": 376568944,
+  "fica_skus": [
+   "DEF.K-00009"
+  ]
+ },
+ {
+  "id": 383276852,
+  "nome": "DEFUMACAO POR KG (ALECRIM NACIONAL)",
+  "skus": [
+   "DEF.K-00010-02"
+  ],
+  "fica_id": 376568948,
+  "fica_skus": [
+   "DEF.K-00010"
+  ]
+ },
+ {
+  "id": 383276858,
+  "nome": "DEFUMACAO POR KG (BENJOIM)",
+  "skus": [
+   "DEF.K-00013-02"
+  ],
+  "fica_id": 376568954,
+  "fica_skus": [
+   "DEF.K-00013"
+  ]
+ },
+ {
+  "id": 376568964,
+  "nome": "DEFUMACAO POR KG (INCENSO)",
+  "skus": [
+   "DEF.K-00014"
+  ],
+  "fica_id": 376568960,
+  "fica_skus": [
+   "DEF.K-00014-02"
+  ]
+ },
+ {
+  "id": 383276859,
+  "nome": "DEFUMACAO POR KG (MIRRA)",
+  "skus": [
+   "DEF.K-00015-02"
+  ],
+  "fica_id": 376568967,
+  "fica_skus": [
+   "DEF.K-00015"
+  ]
+ },
+ {
+  "id": 381315208,
+  "nome": "OLHO DE BOI KG",
+  "skus": [
+   "GER-00465-02"
+  ],
+  "fica_id": 376570996,
+  "fica_skus": [
+   "GER-00465"
+  ]
+ },
+ {
+  "id": 376572051,
+  "nome": "GARFO DE P.G. 30 CM C/ PE",
+  "skus": [
+   "0801-GARFPG-05"
+  ],
+  "fica_id": 376571967,
+  "fica_skus": [
+   "0801-GARF-05"
+  ]
+ },
+ {
+  "id": 376573976,
+  "nome": "PRETA VELHA GG",
+  "skus": [
+   "2101-IMAGR-33"
+  ],
+  "fica_id": 376574009,
+  "fica_skus": [
+   "2101-IMAGR-41"
+  ]
+ },
+ {
+  "id": 381313973,
+  "nome": "AMBAR AFRICANO PEDRA MR 1 VOLTA",
+  "skus": [
+   "AFR-00008"
+  ],
+  "fica_id": 376577997,
+  "fica_skus": [
+   "OTA-00003"
+  ]
+ },
+ {
+  "id": 383370682,
+  "nome": "PEDRA VASSOURA DE BRUXA (PAC C/ 250G)",
+  "skus": [
+   "OTA-00020-02"
+  ],
+  "fica_id": 376579222,
+  "fica_skus": [
+   "OTA-00024-02"
+  ]
+ },
+ {
+  "id": 383370711,
+  "nome": "PACOTE DE PEDRA QUARTZO BRANCO",
+  "skus": [
+   "OTA-00031-02"
+  ],
+  "fica_id": 376579439,
+  "fica_skus": [
+   "OTA-00035-02"
+  ]
+ },
+ {
+  "id": 383370704,
+  "nome": "PACOTE DE PEDRA AMAZONITA",
+  "skus": [
+   "OTA-00030-02"
+  ],
+  "fica_id": 376579450,
+  "fica_skus": [
+   "OTA-00034-02"
+  ]
+ },
+ {
+  "id": 383370699,
+  "nome": "PACOTE DE PEDRA LAPIS LAZULI",
+  "skus": [
+   "OTA-00029-02"
+  ],
+  "fica_id": 376579462,
+  "fica_skus": [
+   "OTA-00033-02"
+  ]
+ },
+ {
+  "id": 383370690,
+  "nome": "PEDRA AGATA AZUL 500G",
+  "skus": [
+   "OTA-00028-02"
+  ],
+  "fica_id": 376579469,
+  "fica_skus": [
+   "OTA-00032-02"
+  ]
+ },
+ {
+  "id": 381313294,
+  "nome": "CHARUTO BOM BAHIANO CHOCOLATE CX C/ 50UN",
+  "skus": [
+   "TAB-00009-02"
+  ],
+  "fica_id": 376580901,
+  "fica_skus": [
+   "TAB-00010-02"
+  ]
+ },
+ {
+  "id": 381313320,
+  "nome": "CIGARRO DE PALHA CRIOULOS NATURAL PC C/ 10",
+  "skus": [
+   "TAB-00037-02"
+  ],
+  "fica_id": 376581005,
+  "fica_skus": [
+   "TAB-00047-02"
+  ]
+ },
+ {
+  "id": 376582984,
+  "nome": "CARTOLA DE CETIM ZE PILINTRA (ALTA)",
+  "skus": [
+   "1501-CARTOLAS01"
+  ],
+  "fica_id": 376583025,
+  "fica_skus": [
+   "VEST-00152"
+  ]
+ },
+ {
+  "id": 383370676,
+  "nome": "PEDRA HUME (PCT COM 12 SAQUINHOS)",
+  "skus": [
+   "OTA-00002-02"
+  ],
+  "fica_id": 383272584,
+  "fica_skus": [
+   "OTA-00105-02"
+  ]
+ },
+ {
+  "id": 383370604,
+  "nome": "ORIXA PRETA VELHA GG",
+  "skus": [
+   "ESO-00193"
+  ],
+  "fica_id": 383370598,
+  "fica_skus": [
+   "ESO-00185"
+  ]
+ }
+]
