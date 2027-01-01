@@ -1,0 +1,2525 @@
+{
+ "total_produtos": 3765,
+ "grupos": {
+  "OTA YANGUI BRUTO (PEDRA DE EXU) KG": [
+   {
+    "id": 376134251,
+    "nome": "OTA YANGUI BRUTO (PEDRA DE EXU) KG",
+    "handle": "ota-yangui-bruto-pedra-de-exu-kg-vzmzc",
+    "skus": [
+     "GER-00469"
+    ],
+    "precos": [
+     "22.20"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     991
+    ],
+    "publicado": true,
+    "fotos": 3,
+    "criado": "2026-10-23T02:18:15+0000"
+   },
+   {
+    "id": 381315216,
+    "nome": "OTA YANGUI BRUTO (PEDRA DE EXU) KG",
+    "handle": "ota-yangui-bruto-pedra-de-exu-kg-1vndu",
+    "skus": [
+     "GER-00469-02"
+    ],
+    "precos": [
+     "22.20"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     498
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-16T01:18:39+0000"
+   }
+  ],
+  "BANHO EM ERVA CONTRA OLHO GORDO": [
+   {
+    "id": 376136861,
+    "nome": "BANHO EM ERVA CONTRA OLHO GORDO",
+    "handle": "banho-em-erva-contra-olho-gordo-wyfbr",
+    "skus": [
+     "BAN-00017"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:40:27+0000"
+   },
+   {
+    "id": 376137053,
+    "nome": "BANHO EM ERVA CONTRA OLHO GORDO",
+    "handle": "banho-em-erva-contra-olho-gordo-ypd2i",
+    "skus": [
+     "1701-BANHO-41"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:04+0000"
+   }
+  ],
+  "BANHO EM ERVA 21 ERVAS": [
+   {
+    "id": 376136867,
+    "nome": "BANHO EM ERVA 21 ERVAS",
+    "handle": "banho-em-erva-21-ervas-1bah8",
+    "skus": [
+     "BAN-00001"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:40:29+0000"
+   },
+   {
+    "id": 376137057,
+    "nome": "BANHO EM ERVA 21 ERVAS",
+    "handle": "banho-em-erva-21-ervas-pirpx",
+    "skus": [
+     "1701-BANHO-42"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:06+0000"
+   }
+  ],
+  "BANHO EM ERVA ABRE CAMINHO": [
+   {
+    "id": 376136870,
+    "nome": "BANHO EM ERVA ABRE CAMINHO",
+    "handle": "banho-em-erva-abre-caminho-1qg3w",
+    "skus": [
+     "BAN-00002"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:40:32+0000"
+   },
+   {
+    "id": 376137061,
+    "nome": "BANHO EM ERVA ABRE CAMINHO",
+    "handle": "banho-em-erva-abre-caminho-hs3ba",
+    "skus": [
+     "1701-BANHO-43"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:09+0000"
+   }
+  ],
+  "BANHO EM ERVA AMOR": [
+   {
+    "id": 376136876,
+    "nome": "BANHO EM ERVA AMOR",
+    "handle": "banho-em-erva-amor-1pm6f",
+    "skus": [
+     "BAN-00005"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:40:34+0000"
+   },
+   {
+    "id": 376137065,
+    "nome": "BANHO EM ERVA AMOR",
+    "handle": "banho-em-erva-amor-39leq",
+    "skus": [
+     "BAN-00003"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:11+0000"
+   }
+  ],
+  "BANHO EM ERVA ANJO DA GUARDA": [
+   {
+    "id": 376136881,
+    "nome": "BANHO EM ERVA ANJO DA GUARDA",
+    "handle": "banho-em-erva-anjo-da-guarda-7poxj",
+    "skus": [
+     "BAN-00006"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:40:37+0000"
+   },
+   {
+    "id": 376137069,
+    "nome": "BANHO EM ERVA ANJO DA GUARDA",
+    "handle": "banho-em-erva-anjo-da-guarda-1jjrf",
+    "skus": [
+     "BAN-00004"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:13+0000"
+   }
+  ],
+  "BANHO EM ERVA ATRACAO": [
+   {
+    "id": 376136885,
+    "nome": "BANHO EM ERVA ATRACAO",
+    "handle": "banho-em-erva-atracao-1rijn",
+    "skus": [
+     "BAN-00007"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:40:39+0000"
+   },
+   {
+    "id": 376137074,
+    "nome": "BANHO EM ERVA ATRACAO",
+    "handle": "banho-em-erva-atracao-14fpy",
+    "skus": [
+     "1701-BANHO-46"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:16+0000"
+   }
+  ],
+  "BANHO EM ERVA BONS NEGOCIOS": [
+   {
+    "id": 376136890,
+    "nome": "BANHO EM ERVA BONS NEGOCIOS",
+    "handle": "banho-em-erva-bons-negocios-rnpj5",
+    "skus": [
+     "BAN-00008"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:40:41+0000"
+   },
+   {
+    "id": 376137077,
+    "nome": "BANHO EM ERVA BONS NEGOCIOS",
+    "handle": "banho-em-erva-bons-negocios-j6h7j",
+    "skus": [
+     "1701-BANHO-47"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:18+0000"
+   }
+  ],
+  "BANHO EM ERVA CHAMA DINHEIRO": [
+   {
+    "id": 376136893,
+    "nome": "BANHO EM ERVA CHAMA DINHEIRO",
+    "handle": "banho-em-erva-chama-dinheiro-14exp",
+    "skus": [
+     "BAN-00009"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:40:44+0000"
+   },
+   {
+    "id": 376137081,
+    "nome": "BANHO EM ERVA CHAMA DINHEIRO",
+    "handle": "banho-em-erva-chama-dinheiro-1b4gy",
+    "skus": [
+     "1701-BANHO-48"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     990
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:20+0000"
+   }
+  ],
+  "BANHO EM ERVA CHAMA FREGUES": [
+   {
+    "id": 376136897,
+    "nome": "BANHO EM ERVA CHAMA FREGUES",
+    "handle": "banho-em-erva-chama-fregues-12eks",
+    "skus": [
+     "BAN-00010"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:40:46+0000"
+   },
+   {
+    "id": 376137085,
+    "nome": "BANHO EM ERVA CHAMA FREGUES",
+    "handle": "banho-em-erva-chama-fregues-acs04",
+    "skus": [
+     "1701-BANHO-49"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:23+0000"
+   }
+  ],
+  "BANHO EM ERVA CHAMA HOMEM": [
+   {
+    "id": 376136899,
+    "nome": "BANHO EM ERVA CHAMA HOMEM",
+    "handle": "banho-em-erva-chama-homem-d68dt",
+    "skus": [
+     "BAN-00011"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     999
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:40:48+0000"
+   },
+   {
+    "id": 376137090,
+    "nome": "BANHO EM ERVA CHAMA HOMEM",
+    "handle": "banho-em-erva-chama-homem-116f7",
+    "skus": [
+     "1701-BANHO-50"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:25+0000"
+   }
+  ],
+  "BANHO EM ERVA CHAMA MULHER": [
+   {
+    "id": 376136903,
+    "nome": "BANHO EM ERVA CHAMA MULHER",
+    "handle": "banho-em-erva-chama-mulher-1sz4p",
+    "skus": [
+     "BAN-00012"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     999
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:40:51+0000"
+   },
+   {
+    "id": 376137094,
+    "nome": "BANHO EM ERVA CHAMA MULHER",
+    "handle": "banho-em-erva-chama-mulher-1wu8m",
+    "skus": [
+     "1701-BANHO-51"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:28+0000"
+   }
+  ],
+  "BANHO EM ERVA CIGANO": [
+   {
+    "id": 376136907,
+    "nome": "BANHO EM ERVA CIGANO",
+    "handle": "banho-em-erva-cigano-7t82v",
+    "skus": [
+     "BAN-00013"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:40:53+0000"
+   },
+   {
+    "id": 376137101,
+    "nome": "BANHO EM ERVA CIGANO",
+    "handle": "banho-em-erva-cigano-ajfxo",
+    "skus": [
+     "1701-BANHO-52"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:30+0000"
+   }
+  ],
+  "BANHO EM ERVA COMIGO N. PODE": [
+   {
+    "id": 376136913,
+    "nome": "BANHO EM ERVA COMIGO N. PODE",
+    "handle": "banho-em-erva-comigo-n-pode-1hr2n",
+    "skus": [
+     "BAN-00014"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:40:56+0000"
+   },
+   {
+    "id": 376137104,
+    "nome": "BANHO EM ERVA COMIGO N. PODE",
+    "handle": "banho-em-erva-comigo-n-pode-1wkih",
+    "skus": [
+     "1701-BANHO-53"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:33+0000"
+   }
+  ],
+  "BANHO EM ERVA COMPLETO": [
+   {
+    "id": 376136917,
+    "nome": "BANHO EM ERVA COMPLETO",
+    "handle": "banho-em-erva-completo-vzpco",
+    "skus": [
+     "BAN-00015"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:40:58+0000"
+   },
+   {
+    "id": 376137109,
+    "nome": "BANHO EM ERVA COMPLETO",
+    "handle": "banho-em-erva-completo-k62bs",
+    "skus": [
+     "1701-BANHO-54"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:35+0000"
+   }
+  ],
+  "BANHO EM ERVA CONTRA INVEJA": [
+   {
+    "id": 376136923,
+    "nome": "BANHO EM ERVA CONTRA INVEJA",
+    "handle": "banho-em-erva-contra-inveja-1ug03",
+    "skus": [
+     "BAN-00016"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:00+0000"
+   },
+   {
+    "id": 376137111,
+    "nome": "BANHO EM ERVA CONTRA INVEJA",
+    "handle": "banho-em-erva-contra-inveja-1vroi",
+    "skus": [
+     "1701-BANHO-55"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:38+0000"
+   }
+  ],
+  "BANHO EM ERVA CONTRA O. GRANDE": [
+   {
+    "id": 376136930,
+    "nome": "BANHO EM ERVA CONTRA O. GRANDE",
+    "handle": "banho-em-erva-contra-o-grande-1bg67",
+    "skus": [
+     "1701-BANHO-16"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:03+0000"
+   },
+   {
+    "id": 376137114,
+    "nome": "BANHO EM ERVA CONTRA O. GRANDE",
+    "handle": "banho-em-erva-contra-o-grande-1v2ur",
+    "skus": [
+     "1701-BANHO-56"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:40+0000"
+   }
+  ],
+  "BANHO EM ERVA COSME E DAMIAO": [
+   {
+    "id": 376136935,
+    "nome": "BANHO EM ERVA COSME E DAMIAO",
+    "handle": "banho-em-erva-cosme-e-damiao-38gxs",
+    "skus": [
+     "BAN-00019"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:05+0000"
+   },
+   {
+    "id": 376137117,
+    "nome": "BANHO EM ERVA COSME E DAMIAO",
+    "handle": "banho-em-erva-cosme-e-damiao-1vgk6",
+    "skus": [
+     "1701-BANHO-57"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:42+0000"
+   }
+  ],
+  "BANHO EM ERVA DAMA DA NOITE": [
+   {
+    "id": 376136939,
+    "nome": "BANHO EM ERVA DAMA DA NOITE",
+    "handle": "banho-em-erva-dama-da-noite-1rsah",
+    "skus": [
+     "BAN-00018"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:08+0000"
+   },
+   {
+    "id": 376137120,
+    "nome": "BANHO EM ERVA DAMA DA NOITE",
+    "handle": "banho-em-erva-dama-da-noite-qelee",
+    "skus": [
+     "1701-BANHO-58"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:45+0000"
+   }
+  ],
+  "BANHO EM ERVA DEFESA": [
+   {
+    "id": 376136945,
+    "nome": "BANHO EM ERVA DEFESA",
+    "handle": "banho-em-erva-defesa-7ptdc",
+    "skus": [
+     "BAN-00021"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:10+0000"
+   },
+   {
+    "id": 376137125,
+    "nome": "BANHO EM ERVA DEFESA",
+    "handle": "banho-em-erva-defesa-ea8ns",
+    "skus": [
+     "1701-BANHO-59"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:47+0000"
+   }
+  ],
+  "BANHO EM ERVA DESCARREGO": [
+   {
+    "id": 376136949,
+    "nome": "BANHO EM ERVA DESCARREGO",
+    "handle": "banho-em-erva-descarrego-1kjop",
+    "skus": [
+     "BAN-00023"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:13+0000"
+   },
+   {
+    "id": 376137128,
+    "nome": "BANHO EM ERVA DESCARREGO",
+    "handle": "banho-em-erva-descarrego-oupyz",
+    "skus": [
+     "1701-BANHO-60"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:50+0000"
+   }
+  ],
+  "BANHO EM ERVA HEI DE VENCER": [
+   {
+    "id": 376136955,
+    "nome": "BANHO EM ERVA HEI DE VENCER",
+    "handle": "banho-em-erva-hei-de-vencer-np1ni",
+    "skus": [
+     "BAN-00025"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:15+0000"
+   },
+   {
+    "id": 376137131,
+    "nome": "BANHO EM ERVA HEI DE VENCER",
+    "handle": "banho-em-erva-hei-de-vencer-dsz48",
+    "skus": [
+     "1701-BANHO-61"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:52+0000"
+   }
+  ],
+  "BANHO EM ERVA IANSA": [
+   {
+    "id": 376136959,
+    "nome": "BANHO EM ERVA IANSA",
+    "handle": "banho-em-erva-iansa-169eq",
+    "skus": [
+     "BAN-00024"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     999
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:17+0000"
+   },
+   {
+    "id": 376137135,
+    "nome": "BANHO EM ERVA IANSA",
+    "handle": "banho-em-erva-iansa-1p00u",
+    "skus": [
+     "1701-BANHO-62"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:54+0000"
+   }
+  ],
+  "BANHO EM ERVA IEMANJA": [
+   {
+    "id": 376136963,
+    "nome": "BANHO EM ERVA IEMANJA",
+    "handle": "banho-em-erva-iemanja-sqzq3",
+    "skus": [
+     "BAN-00027"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:20+0000"
+   },
+   {
+    "id": 376137142,
+    "nome": "BANHO EM ERVA IEMANJA",
+    "handle": "banho-em-erva-iemanja-1x4pd",
+    "skus": [
+     "1701-BANHO-63"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:57+0000"
+   }
+  ],
+  "BANHO EM ERVA LIMPEZA": [
+   {
+    "id": 376136968,
+    "nome": "BANHO EM ERVA LIMPEZA",
+    "handle": "banho-em-erva-limpeza-scexy",
+    "skus": [
+     "BAN-00029"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:22+0000"
+   },
+   {
+    "id": 376137148,
+    "nome": "BANHO EM ERVA LIMPEZA",
+    "handle": "banho-em-erva-limpeza-tm4j2",
+    "skus": [
+     "1701-BANHO-64"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:42:59+0000"
+   }
+  ],
+  "BANHO EM ERVA OGUM": [
+   {
+    "id": 376136971,
+    "nome": "BANHO EM ERVA OGUM",
+    "handle": "banho-em-erva-ogum-8sk6t",
+    "skus": [
+     "BAN-00028"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:25+0000"
+   },
+   {
+    "id": 376137156,
+    "nome": "BANHO EM ERVA OGUM",
+    "handle": "banho-em-erva-ogum-1gznn",
+    "skus": [
+     "1701-BANHO-65"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:43:02+0000"
+   }
+  ],
+  "BANHO EM ERVA OXALA": [
+   {
+    "id": 376136977,
+    "nome": "BANHO EM ERVA OXALA",
+    "handle": "banho-em-erva-oxala-uj8f1",
+    "skus": [
+     "BAN-00031"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:27+0000"
+   },
+   {
+    "id": 376137170,
+    "nome": "BANHO EM ERVA OXALA",
+    "handle": "banho-em-erva-oxala-1q5j7",
+    "skus": [
+     "1701-BANHO-66"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:43:04+0000"
+   }
+  ],
+  "BANHO EM ERVA OXOSSI": [
+   {
+    "id": 376136979,
+    "nome": "BANHO EM ERVA OXOSSI",
+    "handle": "banho-em-erva-oxossi-1eg7u",
+    "skus": [
+     "BAN-00032"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:30+0000"
+   },
+   {
+    "id": 376137175,
+    "nome": "BANHO EM ERVA OXOSSI",
+    "handle": "banho-em-erva-oxossi-12zkf",
+    "skus": [
+     "1701-BANHO-67"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:43:06+0000"
+   }
+  ],
+  "BANHO EM ERVA OXUM": [
+   {
+    "id": 376136985,
+    "nome": "BANHO EM ERVA OXUM",
+    "handle": "banho-em-erva-oxum-18je4",
+    "skus": [
+     "BAN-00033"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:32+0000"
+   },
+   {
+    "id": 376137179,
+    "nome": "BANHO EM ERVA OXUM",
+    "handle": "banho-em-erva-oxum-13i3d",
+    "skus": [
+     "1701-BANHO-68"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:43:09+0000"
+   }
+  ],
+  "BANHO EM ERVA PAIXAO": [
+   {
+    "id": 376136990,
+    "nome": "BANHO EM ERVA PAIXAO",
+    "handle": "banho-em-erva-paixao-14prg",
+    "skus": [
+     "BAN-00034"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:34+0000"
+   },
+   {
+    "id": 376137183,
+    "nome": "BANHO EM ERVA PAIXAO",
+    "handle": "banho-em-erva-paixao-181mg",
+    "skus": [
+     "1701-BANHO-69"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:43:11+0000"
+   }
+  ],
+  "BANHO EM ERVA POMBA GIRA": [
+   {
+    "id": 376136996,
+    "nome": "BANHO EM ERVA POMBA GIRA",
+    "handle": "banho-em-erva-pomba-gira-w6gfy",
+    "skus": [
+     "BAN-00035"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:36+0000"
+   },
+   {
+    "id": 376137188,
+    "nome": "BANHO EM ERVA POMBA GIRA",
+    "handle": "banho-em-erva-pomba-gira-5axte",
+    "skus": [
+     "1701-BANHO-70"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:43:14+0000"
+   }
+  ],
+  "BANHO EM ERVA PROSPERIDADE": [
+   {
+    "id": 376137004,
+    "nome": "BANHO EM ERVA PROSPERIDADE",
+    "handle": "banho-em-erva-prosperidade-15ar4",
+    "skus": [
+     "BAN-00036"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     999
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:39+0000"
+   },
+   {
+    "id": 376137194,
+    "nome": "BANHO EM ERVA PROSPERIDADE",
+    "handle": "banho-em-erva-prosperidade-11ukw",
+    "skus": [
+     "1701-BANHO-71"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     999
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:43:16+0000"
+   }
+  ],
+  "BANHO EM ERVA PROTECAO": [
+   {
+    "id": 376137008,
+    "nome": "BANHO EM ERVA PROTECAO",
+    "handle": "banho-em-erva-protecao-1pcnj",
+    "skus": [
+     "BAN-00037"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:42+0000"
+   },
+   {
+    "id": 376137203,
+    "nome": "BANHO EM ERVA PROTECAO",
+    "handle": "banho-em-erva-protecao-7nndl",
+    "skus": [
+     "1701-BANHO-72"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:43:19+0000"
+   }
+  ],
+  "BANHO EM ERVA QUEBRA DEMANDA": [
+   {
+    "id": 376137012,
+    "nome": "BANHO EM ERVA QUEBRA DEMANDA",
+    "handle": "banho-em-erva-quebra-demanda-2jbpg",
+    "skus": [
+     "BAN-00038"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:44+0000"
+   },
+   {
+    "id": 376137205,
+    "nome": "BANHO EM ERVA QUEBRA DEMANDA",
+    "handle": "banho-em-erva-quebra-demanda-1apt7",
+    "skus": [
+     "1701-BANHO-73"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     990
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:43:21+0000"
+   }
+  ],
+  "BANHO EM ERVA RIQUEZA": [
+   {
+    "id": 376137019,
+    "nome": "BANHO EM ERVA RIQUEZA",
+    "handle": "banho-em-erva-riqueza-1p9wt",
+    "skus": [
+     "BAN-00039"
+    ],
+    "precos": [
+     "4.52"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:46+0000"
+   },
+   {
+    "id": 376137213,
+    "nome": "BANHO EM ERVA RIQUEZA",
+    "handle": "banho-em-erva-riqueza-1dt9n",
+    "skus": [
+     "1701-BANHO-74"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:43:23+0000"
+   }
+  ],
+  "BANHO EM ERVA VENCE TUDO": [
+   {
+    "id": 376137035,
+    "nome": "BANHO EM ERVA VENCE TUDO",
+    "handle": "banho-em-erva-vence-tudo-tf0og",
+    "skus": [
+     "1701-BANHO-39"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:41:59+0000"
+   },
+   {
+    "id": 376137218,
+    "nome": "BANHO EM ERVA VENCE TUDO",
+    "handle": "banho-em-erva-vence-tudo-1o1de",
+    "skus": [
+     "1701-BANHO-79"
+    ],
+    "precos": [
+     "4.79"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-23T02:43:25+0000"
+   }
+  ],
+  "BREU KG": [
+   {
+    "id": 376568925,
+    "nome": "BREU KG",
+    "handle": "breu-kg-1wf4g",
+    "skus": [
+     "DEF.K-00004"
+    ],
+    "precos": [
+     "64.15"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     985
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T00:40:43+0000"
+   },
+   {
+    "id": 383276834,
+    "nome": "BREU KG",
+    "handle": "breu-kg-1afxu",
+    "skus": [
+     "DEF.K-00004-02"
+    ],
+    "precos": [
+     "64.15"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     497
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T02:31:20+0000"
+   }
+  ],
+  "DEFUMACAO COMPLETA PARA CARVAO KG": [
+   {
+    "id": 376568930,
+    "nome": "DEFUMACAO COMPLETA PARA CARVAO KG",
+    "handle": "defumacao-completa-para-carvao-kg-znynb",
+    "skus": [
+     "DEF.K-00006"
+    ],
+    "precos": [
+     "34.60"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     959
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T00:40:48+0000"
+   },
+   {
+    "id": 383276840,
+    "nome": "DEFUMACAO COMPLETA PARA CARVAO KG",
+    "handle": "defumacao-completa-para-carvao-kg-m10ma",
+    "skus": [
+     "DEF.K-00006-02"
+    ],
+    "precos": [
+     "34.60"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T02:31:22+0000"
+   }
+  ],
+  "DEFUMACAO IMPORTADA (07 LINHAS) COLORIDA KG": [
+   {
+    "id": 376568935,
+    "nome": "DEFUMACAO IMPORTADA (07 LINHAS) COLORIDA KG",
+    "handle": "defumacao-importada-07-linhas-colorida-kg-goh53",
+    "skus": [
+     "DEF.K-00007"
+    ],
+    "precos": [
+     "132.14"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     997
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T00:40:50+0000"
+   },
+   {
+    "id": 383276842,
+    "nome": "DEFUMACAO IMPORTADA (07 LINHAS) COLORIDA KG",
+    "handle": "defumacao-importada-07-linhas-colorida-kg-rc5od",
+    "skus": [
+     "DEF.K-00007-02"
+    ],
+    "precos": [
+     "132.14"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T02:31:23+0000"
+   }
+  ],
+  "DEFUMACAO POR KG (ALECRIM IMPORTADO)": [
+   {
+    "id": 376568944,
+    "nome": "DEFUMACAO POR KG (ALECRIM IMPORTADO)",
+    "handle": "defumacao-por-kg-alecrim-importado-1sbwn",
+    "skus": [
+     "DEF.K-00009"
+    ],
+    "precos": [
+     "31.42"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     998
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T00:40:56+0000"
+   },
+   {
+    "id": 383276846,
+    "nome": "DEFUMACAO POR KG (ALECRIM IMPORTADO)",
+    "handle": "defumacao-por-kg-alecrim-importado-vnkeb",
+    "skus": [
+     "DEF.K-00009-02"
+    ],
+    "precos": [
+     "31.42"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T02:31:25+0000"
+   }
+  ],
+  "DEFUMACAO POR KG (ALECRIM NACIONAL)": [
+   {
+    "id": 376568948,
+    "nome": "DEFUMACAO POR KG (ALECRIM NACIONAL)",
+    "handle": "defumacao-por-kg-alecrim-nacional-r0khu",
+    "skus": [
+     "DEF.K-00010"
+    ],
+    "precos": [
+     "36.76"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     996
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T00:40:58+0000"
+   },
+   {
+    "id": 383276852,
+    "nome": "DEFUMACAO POR KG (ALECRIM NACIONAL)",
+    "handle": "defumacao-por-kg-alecrim-nacional-1hwue",
+    "skus": [
+     "DEF.K-00010-02"
+    ],
+    "precos": [
+     "36.76"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T02:31:27+0000"
+   }
+  ],
+  "DEFUMACAO POR KG (BENJOIM)": [
+   {
+    "id": 376568954,
+    "nome": "DEFUMACAO POR KG (BENJOIM)",
+    "handle": "defumacao-por-kg-benjoim-185cc",
+    "skus": [
+     "DEF.K-00013"
+    ],
+    "precos": [
+     "33.30"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     985
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T00:41:03+0000"
+   },
+   {
+    "id": 383276858,
+    "nome": "DEFUMACAO POR KG (BENJOIM)",
+    "handle": "defumacao-por-kg-benjoim-3i7i0",
+    "skus": [
+     "DEF.K-00013-02"
+    ],
+    "precos": [
+     "33.30"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     497
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T02:31:29+0000"
+   }
+  ],
+  "DEFUMACAO POR KG (INCENSO)": [
+   {
+    "id": 376568960,
+    "nome": "DEFUMACAO POR KG (INCENSO)",
+    "handle": "defumacao-por-kg-incenso-nvokr",
+    "skus": [
+     "DEF.K-00014-02"
+    ],
+    "precos": [
+     "33.30"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     998
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T00:41:05+0000"
+   },
+   {
+    "id": 376568964,
+    "nome": "DEFUMACAO POR KG (INCENSO)",
+    "handle": "defumacao-por-kg-incenso-dz16v",
+    "skus": [
+     "DEF.K-00014"
+    ],
+    "precos": [
+     "33.30"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     992
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T00:41:07+0000"
+   }
+  ],
+  "DEFUMACAO POR KG (MIRRA)": [
+   {
+    "id": 376568967,
+    "nome": "DEFUMACAO POR KG (MIRRA)",
+    "handle": "defumacao-por-kg-mirra-ljk2k",
+    "skus": [
+     "DEF.K-00015"
+    ],
+    "precos": [
+     "33.30"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     987
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T00:41:09+0000"
+   },
+   {
+    "id": 383276859,
+    "nome": "DEFUMACAO POR KG (MIRRA)",
+    "handle": "defumacao-por-kg-mirra-2i92x",
+    "skus": [
+     "DEF.K-00015-02"
+    ],
+    "precos": [
+     "33.30"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     497
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T02:31:31+0000"
+   }
+  ],
+  "OLHO DE BOI KG": [
+   {
+    "id": 376570996,
+    "nome": "OLHO DE BOI KG",
+    "handle": "olho-de-boi-kg-r97mh",
+    "skus": [
+     "GER-00465"
+    ],
+    "precos": [
+     "19.30"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     338
+    ],
+    "publicado": true,
+    "fotos": 2,
+    "criado": "2026-10-25T01:00:52+0000"
+   },
+   {
+    "id": 381315208,
+    "nome": "OLHO DE BOI KG",
+    "handle": "olho-de-boi-kg-537fv",
+    "skus": [
+     "GER-00465-02"
+    ],
+    "precos": [
+     "19.30"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     498
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-16T01:18:37+0000"
+   }
+  ],
+  "GARFO DE P.G. 30 CM C/ PE": [
+   {
+    "id": 376571967,
+    "nome": "GARFO DE P.G. 30 CM C/ PE",
+    "handle": "garfo-de-p-g-30-cm-c-pe-6nhw4",
+    "skus": [
+     "0801-GARF-05"
+    ],
+    "precos": [
+     "33.15"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     982
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T01:10:09+0000"
+   },
+   {
+    "id": 376572051,
+    "nome": "GARFO DE P.G. 30 CM C/ PE",
+    "handle": "garfo-de-p-g-30-cm-c-pe-1f17n",
+    "skus": [
+     "0801-GARFPG-05"
+    ],
+    "precos": [
+     "33.15"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T01:10:35+0000"
+   }
+  ],
+  "GARFO DE P.G 05 CM (FERRO)(DZ)": [
+   {
+    "id": 376571987,
+    "nome": "GARFO DE P.G 05 CM (FERRO)(DZ)",
+    "handle": "garfo-de-p-g-05-cm-ferrodz-1qa0e",
+    "skus": [
+     "0802-GARFPG-01"
+    ],
+    "precos": [
+     "26.51"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T01:10:20+0000"
+   },
+   {
+    "id": 381315118,
+    "nome": "GARFO DE P.G 05 CM (FERRO)(DZ)",
+    "handle": "garfo-de-p-g-05-cm-ferrodz-11crd",
+    "skus": [
+     "GER-00392-02"
+    ],
+    "precos": [
+     "41.08"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-16T01:18:14+0000"
+   }
+  ],
+  "6X GUIA MIÇANGÃO CRISTAL AMARELA": [
+   {
+    "id": 376573245,
+    "nome": "6X GUIA MIÇANGÃO CRISTAL AMARELA",
+    "handle": "6x-guia-micangao-cristal-amarela-avuph",
+    "skus": [
+     "GUIAS-00088-12"
+    ],
+    "precos": [
+     "56.10"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T01:19:12+0000"
+   },
+   {
+    "id": 376573248,
+    "nome": "6X GUIA MIÇANGÃO CRISTAL AMARELA",
+    "handle": "6x-guia-micangao-cristal-amarela-1y7u2",
+    "skus": [
+     "1802-GUIA-16"
+    ],
+    "precos": [
+     "77.96"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T01:19:14+0000"
+   }
+  ],
+  "PRETA VELHA GG": [
+   {
+    "id": 376573976,
+    "nome": "PRETA VELHA GG",
+    "handle": "preta-velha-gg-p6fty",
+    "skus": [
+     "2101-IMAGR-33"
+    ],
+    "precos": [
+     "106.47"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T01:24:14+0000"
+   },
+   {
+    "id": 376574009,
+    "nome": "PRETA VELHA GG",
+    "handle": "preta-velha-gg-1nnec",
+    "skus": [
+     "2101-IMAGR-41"
+    ],
+    "precos": [
+     "118.43"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T01:24:33+0000"
+   }
+  ],
+  "AMBAR AFRICANO PEDRA MR 1 VOLTA": [
+   {
+    "id": 376577997,
+    "nome": "AMBAR AFRICANO PEDRA MR 1 VOLTA",
+    "handle": "ambar-africano-pedra-mr-1-volta-kq9yh",
+    "skus": [
+     "OTA-00003"
+    ],
+    "precos": [
+     "270.28"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T01:56:43+0000"
+   },
+   {
+    "id": 381313973,
+    "nome": "AMBAR AFRICANO PEDRA MR 1 VOLTA",
+    "handle": "ambar-africano-pedra-mr-1-volta-1f9io",
+    "skus": [
+     "AFR-00008"
+    ],
+    "precos": [
+     "270.28"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-16T01:08:25+0000"
+   }
+  ],
+  "PEDRA VASSOURA DE BRUXA (PAC C/ 250G)": [
+   {
+    "id": 376579222,
+    "nome": "PEDRA VASSOURA DE BRUXA (PAC C/ 250G)",
+    "handle": "pedra-vassoura-de-bruxa-pac-c-250g-ke07h",
+    "skus": [
+     "OTA-00024-02"
+    ],
+    "precos": [
+     "37.96"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     996
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T02:02:01+0000"
+   },
+   {
+    "id": 383370682,
+    "nome": "PEDRA VASSOURA DE BRUXA (PAC C/ 250G)",
+    "handle": "pedra-vassoura-de-bruxa-pac-c-250g-u7hao",
+    "skus": [
+     "OTA-00020-02"
+    ],
+    "precos": [
+     "37.96"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T16:28:27+0000"
+   }
+  ],
+  "PACOTE DE PEDRA QUARTZO BRANCO": [
+   {
+    "id": 376579439,
+    "nome": "PACOTE DE PEDRA QUARTZO BRANCO",
+    "handle": "pacote-de-pedra-quartzo-branco-cyld1",
+    "skus": [
+     "OTA-00035-02"
+    ],
+    "precos": [
+     "14.75"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     999
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T02:02:54+0000"
+   },
+   {
+    "id": 383370711,
+    "nome": "PACOTE DE PEDRA QUARTZO BRANCO",
+    "handle": "pacote-de-pedra-quartzo-branco-i6yoc",
+    "skus": [
+     "OTA-00031-02"
+    ],
+    "precos": [
+     "14.75"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T16:28:34+0000"
+   }
+  ],
+  "PACOTE DE PEDRA AMAZONITA": [
+   {
+    "id": 376579450,
+    "nome": "PACOTE DE PEDRA AMAZONITA",
+    "handle": "pacote-de-pedra-amazonita-12ez1",
+    "skus": [
+     "OTA-00034-02"
+    ],
+    "precos": [
+     "27.02"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     1000
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T02:02:56+0000"
+   },
+   {
+    "id": 383370704,
+    "nome": "PACOTE DE PEDRA AMAZONITA",
+    "handle": "pacote-de-pedra-amazonita-152co",
+    "skus": [
+     "OTA-00030-02"
+    ],
+    "precos": [
+     "27.02"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T16:28:33+0000"
+   }
+  ],
+  "PACOTE DE PEDRA LAPIS LAZULI": [
+   {
+    "id": 376579462,
+    "nome": "PACOTE DE PEDRA LAPIS LAZULI",
+    "handle": "pacote-de-pedra-lapis-lazuli-udiw1",
+    "skus": [
+     "OTA-00033-02"
+    ],
+    "precos": [
+     "48.06"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     998
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T02:02:59+0000"
+   },
+   {
+    "id": 383370699,
+    "nome": "PACOTE DE PEDRA LAPIS LAZULI",
+    "handle": "pacote-de-pedra-lapis-lazuli-15kb8",
+    "skus": [
+     "OTA-00029-02"
+    ],
+    "precos": [
+     "48.06"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T16:28:31+0000"
+   }
+  ],
+  "PEDRA AGATA AZUL 500G": [
+   {
+    "id": 376579469,
+    "nome": "PEDRA AGATA AZUL 500G",
+    "handle": "pedra-agata-azul-500g-1cmfd",
+    "skus": [
+     "OTA-00032-02"
+    ],
+    "precos": [
+     "71.43"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     998
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T02:03:01+0000"
+   },
+   {
+    "id": 383370690,
+    "nome": "PEDRA AGATA AZUL 500G",
+    "handle": "pedra-agata-azul-500g-4vt7i",
+    "skus": [
+     "OTA-00028-02"
+    ],
+    "precos": [
+     "71.43"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T16:28:29+0000"
+   }
+  ],
+  "CHARUTO BOM BAHIANO CHOCOLATE CX C/ 50UN": [
+   {
+    "id": 376580901,
+    "nome": "CHARUTO BOM BAHIANO CHOCOLATE CX C/ 50UN",
+    "handle": "charuto-bom-bahiano-chocolate-cx-c-50un-ochwr",
+    "skus": [
+     "TAB-00010-02"
+    ],
+    "precos": [
+     "277.73"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     998
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T02:13:50+0000"
+   },
+   {
+    "id": 381313294,
+    "nome": "CHARUTO BOM BAHIANO CHOCOLATE CX C/ 50UN",
+    "handle": "charuto-bom-bahiano-chocolate-cx-c-50un-k3k4r",
+    "skus": [
+     "TAB-00009-02"
+    ],
+    "precos": [
+     "277.73"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     499
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-16T01:02:43+0000"
+   }
+  ],
+  "CIGARRO DE PALHA CRIOULOS NATURAL PC C/ 10": [
+   {
+    "id": 376581005,
+    "nome": "CIGARRO DE PALHA CRIOULOS NATURAL PC C/ 10",
+    "handle": "cigarro-de-palha-crioulos-natural-pc-c-10-8f61y",
+    "skus": [
+     "TAB-00047-02"
+    ],
+    "precos": [
+     "498.40"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     999
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T02:14:41+0000"
+   },
+   {
+    "id": 381313320,
+    "nome": "CIGARRO DE PALHA CRIOULOS NATURAL PC C/ 10",
+    "handle": "cigarro-de-palha-crioulos-natural-pc-c-10-4jit8",
+    "skus": [
+     "TAB-00037-02"
+    ],
+    "precos": [
+     "498.40"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-16T01:02:54+0000"
+   }
+  ],
+  "CARTOLA DE CETIM ZE PILINTRA (ALTA)": [
+   {
+    "id": 376582984,
+    "nome": "CARTOLA DE CETIM ZE PILINTRA (ALTA)",
+    "handle": "cartola-de-cetim-ze-pilintra-alta-1s6kq",
+    "skus": [
+     "1501-CARTOLAS01"
+    ],
+    "precos": [
+     "36.99"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     999
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T02:34:16+0000"
+   },
+   {
+    "id": 376583025,
+    "nome": "CARTOLA DE CETIM ZE PILINTRA (ALTA)",
+    "handle": "cartola-de-cetim-ze-pilintra-alta-qnhni",
+    "skus": [
+     "VEST-00152"
+    ],
+    "precos": [
+     "43.00"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     998
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-10-25T02:34:39+0000"
+   }
+  ],
+  "PEDRA HUME (PCT COM 12 SAQUINHOS)": [
+   {
+    "id": 383272584,
+    "nome": "PEDRA HUME (PCT COM 12 SAQUINHOS)",
+    "handle": "pedra-hume-pct-com-12-saquinhos-1p4bf",
+    "skus": [
+     "OTA-00105-02"
+    ],
+    "precos": [
+     "25.95"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T01:57:26+0000"
+   },
+   {
+    "id": 383370676,
+    "nome": "PEDRA HUME (PCT COM 12 SAQUINHOS)",
+    "handle": "pedra-hume-pct-com-12-saquinhos-s79wt",
+    "skus": [
+     "OTA-00002-02"
+    ],
+    "precos": [
+     "25.95"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T16:28:25+0000"
+   }
+  ],
+  "ORIXA PRETA VELHA GG": [
+   {
+    "id": 383370598,
+    "nome": "ORIXA PRETA VELHA GG",
+    "handle": "orixa-preta-velha-gg-9147m",
+    "skus": [
+     "ESO-00185"
+    ],
+    "precos": [
+     "159.08"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T16:28:08+0000"
+   },
+   {
+    "id": 383370604,
+    "nome": "ORIXA PRETA VELHA GG",
+    "handle": "orixa-preta-velha-gg-9kce9",
+    "skus": [
+     "ESO-00193"
+    ],
+    "precos": [
+     "143.02"
+    ],
+    "variacoes": [
+     ""
+    ],
+    "estoque": [
+     500
+    ],
+    "publicado": true,
+    "fotos": 1,
+    "criado": "2026-11-25T16:28:10+0000"
+   }
+  ]
+ }
+}
