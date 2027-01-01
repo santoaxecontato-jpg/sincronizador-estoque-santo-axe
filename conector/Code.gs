@@ -47,6 +47,19 @@ function linhaDaLoja(sh, storeId) {
   return 0;
 }
 
+/** Texto vindo de fora: não vira HTML na página nem fórmula na planilha. */
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+function texto(s) { s = String(s == null ? '' : s); return /^[=+\-@\t\r]/.test(s) ? "'" + s : s; }
+
+/** Confere a senha do robô sem dar pista pelo tempo de resposta. */
+function chaveOk(c) {
+  var certa = props().getProperty('CHAVE_ROBO');
+  if (!certa || typeof c !== 'string') return false;
+  var a = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, c), b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, certa), r = 0;
+  for (var i = 0; i < b.length; i++) r |= a[i] ^ b[i];
+  return r === 0;
+}
+
 function agora() { return Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm'); }
 
 function pagina(titulo, texto, ok) {
@@ -68,7 +81,7 @@ function doGet(e) {
   var q = (e && e.parameter) || {};
   if (q.code) return instalar(q.code);
   if (q.acao === 'lojas') {
-    if (!q.chave || q.chave !== props().getProperty('CHAVE_ROBO')) return json({ erro: 'chave inválida' });
+    if (!chaveOk(q.chave)) return json({ erro: 'chave inválida' });
     return json(listarLojas());
   }
   return pagina('Santo Axé Revenda', 'Para conectar sua loja, use o link de instalação enviado pela Santo Axé.', true);
@@ -84,7 +97,7 @@ function instalar(code) {
     });
     var t = JSON.parse(r.getContentText() || '{}');
     if (!t.access_token || !t.user_id) {
-      return pagina('Não foi possível conectar', 'A Nuvemshop não confirmou a autorização (' + (t.error_description || t.error || r.getResponseCode()) +
+      return pagina('Não foi possível conectar', 'A Nuvemshop não confirmou a autorização (' + esc(t.error_description || t.error || r.getResponseCode()) +
         '). Tente instalar de novo pelo link. Se continuar, fale com a Santo Axé.', false);
     }
     var id = String(t.user_id);
@@ -101,20 +114,20 @@ function instalar(code) {
 
     var sh = planilha(), row = linhaDaLoja(sh, id), origem = id === String(p.getProperty('ORIGEM_ID'));
     if (!row) {
-      sh.appendRow([id, nome, url, email, agora(), 'SIM', '', origem ? 'ORIGEM' : 'NÃO', origem ? 'Loja de origem (Santo Axé)' : 'Aguardando montagem', agora()]);
+      sh.appendRow([id, texto(nome), texto(url), texto(email), agora(), 'SIM', '', origem ? 'ORIGEM' : 'NÃO', origem ? 'Loja de origem (Santo Axé)' : 'Aguardando montagem', agora()]);
     } else {
-      sh.getRange(row, 2, 1, 3).setValues([[nome, url, email]]);
+      sh.getRange(row, 2, 1, 3).setValues([[texto(nome), texto(url), texto(email)]]);
       sh.getRange(row, 6).setValue('SIM');
       sh.getRange(row, 9, 1, 2).setValues([[origem ? 'Loja de origem (Santo Axé)' : 'Reconectada', agora()]]);
     }
     if (!origem) acionarGithub('montar.yml', { loja: id, simular: 'false' });
 
     if (origem) return pagina('Loja Santo Axé conectada ✔', 'A loja de origem está conectada. Os revendedores já podem instalar o app.', true);
-    return pagina('Loja conectada ✔', 'Pronto, <b>' + (nome || 'sua loja') + '</b> está conectada à Santo Axé.<br><br>' +
+    return pagina('Loja conectada ✔', 'Pronto, <b>' + esc(nome || 'sua loja') + '</b> está conectada à Santo Axé.<br><br>' +
       'Os produtos, com fotos, descrições e estoque, vão aparecer na sua loja automaticamente, em geral em menos de 1 hora. ' +
       'Depois disso, o estoque é atualizado a cada 3 horas.<br><br>Você já pode fechar esta página.', true);
   } catch (err) {
-    return pagina('Não foi possível conectar', 'Erro: ' + err + '. Tente de novo pelo link de instalação.', false);
+    return pagina('Não foi possível conectar', 'Erro: ' + esc(err) + '. Tente de novo pelo link de instalação.', false);
   }
 }
 
@@ -138,21 +151,47 @@ function doPost(e) {
   try { body = JSON.parse(e.postData.contents || '{}'); } catch (err) {}
   // Status vindo do robô do GitHub
   if (body.acao === 'status') {
-    if (body.chave !== props().getProperty('CHAVE_ROBO')) return json({ erro: 'chave inválida' });
+    if (!chaveOk(body.chave)) return json({ erro: 'chave inválida' });
     var sh = planilha(), row = linhaDaLoja(sh, body.id);
     if (!row) return json({ erro: 'loja não encontrada' });
     if (body.montada) sh.getRange(row, 8).setValue(body.montada);
     if (body.ativo) sh.getRange(row, 6).setValue(body.ativo);
-    sh.getRange(row, 9, 1, 2).setValues([[String(body.status || '').slice(0, 300), agora()]]);
+    sh.getRange(row, 9, 1, 2).setValues([[texto(String(body.status || '').slice(0, 300)), agora()]]);
     return json({ ok: true });
   }
-  // Webhooks obrigatórios da Nuvemshop (LGPD): store/redact apaga a chave da loja.
-  if (body.store_id && /store\/redact|app\/uninstalled/.test(String(body.event || ''))) {
-    props().deleteProperty('tok_' + body.store_id);
-    var sh2 = planilha(), r2 = linhaDaLoja(sh2, body.store_id);
-    if (r2) sh2.getRange(r2, 6, 1, 1).setValue('NÃO'), sh2.getRange(r2, 9, 1, 2).setValues([['App desinstalado', agora()]]);
+  // Webhooks da Nuvemshop (LGPD). O Apps Script não recebe a assinatura do aviso, então o aviso
+  // sozinho não vale: só apaga a chave da loja se a própria Nuvemshop confirmar que ela morreu.
+  if (body.store_id && /^(store\/redact|app\/uninstalled)$/.test(String(body.event || ''))) {
+    var sid = String(body.store_id);
+    if (/^\d{1,12}$/.test(sid) && props().getProperty('tok_' + sid)) {
+      if (!conferirDesinstalacao(sid)) props().setProperty('verif_' + sid, String(Date.now()));   // confere de novo no relógio
+    }
   }
   return json({ ok: true });
+}
+
+/** Apaga a chave só se a Nuvemshop responder 401 (chave revogada). Devolve true se apagou. */
+function conferirDesinstalacao(id) {
+  var p = props(), tok = p.getProperty('tok_' + id);
+  if (!tok) { p.deleteProperty('verif_' + id); return true; }
+  var cod = 0;
+  try {
+    cod = UrlFetchApp.fetch('https://api.nuvemshop.com.br/2025-03/' + id + '/store', {
+      headers: { 'Authentication': 'bearer ' + tok, 'User-Agent': UA }, muteHttpExceptions: true }).getResponseCode();
+  } catch (err) {}
+  if (cod !== 401) return false;
+  p.deleteProperty('tok_' + id); p.deleteProperty('verif_' + id);
+  var sh = planilha(), r = linhaDaLoja(sh, id);
+  if (r) { sh.getRange(r, 6).setValue('NÃO'); sh.getRange(r, 9, 1, 2).setValues([['App desinstalado', agora()]]); }
+  return true;
+}
+
+/** Desinstalações avisadas e ainda não confirmadas: tenta por 3 dias e desiste. */
+function conferirPendentes() {
+  var p = props(), todas = p.getProperties();
+  Object.keys(todas).filter(function (k) { return k.indexOf('verif_') === 0; }).slice(0, 20).forEach(function (k) {
+    if (!conferirDesinstalacao(k.slice(6)) && Date.now() - Number(todas[k]) > 3 * 86400000) p.deleteProperty(k);
+  });
 }
 
 /* ------------------------------------------------------------------ GitHub */
@@ -173,6 +212,7 @@ function acionarGithub(arquivo, entradas) {
 /* ------------------------------------------------------------------ Relógio (substitui o agendamento do GitHub) */
 /** De hora em hora: se houver loja conectada e ainda não montada, manda o robô montar. */
 function tarefaHoraria() {
+  try { conferirPendentes(); } catch (err) { Logger.log('pendentes: ' + err); }
   var sh = planilha(), n = sh.getLastRow() - 1;
   if (n < 1) return;
   var vals = sh.getRange(2, 1, n, COLS.length).getValues();
